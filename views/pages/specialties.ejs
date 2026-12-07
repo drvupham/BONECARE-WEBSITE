@@ -1,0 +1,22 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: site.images.room, title: 'Chuyên khoa', accent: '', crumbs: [{ label: 'Chuyên khoa' }], lead: 'Sáu chuyên khoa sâu theo từng vùng cơ thể, giúp chẩn đoán chính xác và điều trị trúng đích.' }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="spec-list">
+      <% site.specialties.forEach(s => { %>
+        <a class="spec-row reveal" href="/chuyen-khoa/<%= s.slug %>">
+          <div class="spec-row__img"><img src="<%= s.image.replace('w=1200', 'w=500') %>" alt="" loading="lazy"><span><%- icon(s.icon, { size: 64 }) %></span></div>
+          <div class="spec-row__body">
+            <h2><%= s.name %></h2>
+            <p><%= s.short %></p>
+            <span class="link-arrow">Xem chi tiết <%- icon('arrow', { size: 16 }) %></span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

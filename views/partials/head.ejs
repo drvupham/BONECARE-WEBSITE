@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= meta.title %></title>
+  <meta name="description" content="<%= meta.description %>">
+  <% if (meta.noindex) { %><meta name="robots" content="noindex"><% } %>
+  <link rel="canonical" href="<%= canonical %>">
+  <meta name="theme-color" content="#142235">
+
+  <meta property="og:type" content="<%= meta.type || 'website' %>">
+  <meta property="og:site_name" content="<%= site.clinic.fullName %>">
+  <meta property="og:title" content="<%= meta.title %>">
+  <meta property="og:description" content="<%= meta.description %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:image" content="<%= meta.image || site.images.hero %>">
+  <meta property="og:locale" content="vi_VN">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'MedicalClinic',
+    name: site.clinic.fullName,
+    url: SITE_URL,
+    telephone: site.clinic.phoneRaw,
+    email: site.clinic.email,
+    image: site.images.hero,
+    medicalSpecialty: 'Orthopedic',
+    address: { '@type': 'PostalAddress', streetAddress: site.clinic.address, addressCountry: 'VN' },
+    openingHours: ['Mo-Fr 07:00-20:00', 'Sa 07:00-17:00', 'Su 07:00-12:00']
+  }).replace(/</g, '\\u003c') %>
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua, tới nội dung chính</a>

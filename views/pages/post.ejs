@@ -1,0 +1,37 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<section class="page-hero" style="--hero-img: url('<%= post.image %>')">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Đường dẫn"><ol><li><a href="/">Trang chủ</a></li><li><a href="/kien-thuc">Kiến thức</a></li><li><span aria-current="page"><%= post.category %></span></li></ol></nav>
+    <h1 class="page-hero__title"><%= post.title %></h1>
+    <div class="article-meta"><span class="tag"><%= post.category %></span><span><%- icon('calendar', { size: 16 }) %> <%= formatDate(post.date) %></span><span><%- icon('clock', { size: 16 }) %> <%= post.readTime %> phút đọc</span></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:64px">
+  <div class="container layout-aside">
+    <article class="prose">
+      <p style="font-size:1.2rem;font-weight:300;color:var(--ink)"><%= post.excerpt %></p>
+      <% post.body.forEach(b => { %>
+        <h2><%= b.h %></h2>
+        <% b.p.forEach(t => { %><p><%= t %></p><% }) %>
+      <% }) %>
+      <p class="disclaimer">Bài viết mang tính tham khảo, không thay thế cho chẩn đoán và điều trị của bác sĩ. Nếu có triệu chứng, hãy đặt lịch để được thăm khám.</p>
+    </article>
+    <aside class="aside-card" aria-label="Đặt lịch">
+      <h2>Bạn đang gặp tình trạng này?</h2>
+      <p>Đặt lịch để bác sĩ chuyên khoa thăm khám và tư vấn hướng điều trị phù hợp.</p>
+      <a class="btn btn--bronze btn--block" href="/dat-lich?chuyen_khoa=<%= post.specialty %>"><%- icon('calendar', { size: 18 }) %> Đặt lịch khám</a>
+      <a class="btn btn--outline btn--block" href="tel:<%= site.clinic.phoneRaw %>"><%- icon('phone', { size: 18 }) %> <%= site.clinic.phone %></a>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title">Bài viết khác</h2><a class="btn-tag" href="/kien-thuc">Tất cả bài viết <%- icon('arrow', { size: 16 }) %></a></div>
+    <div class="post-grid"><% more.forEach(p => { %><%- include('../partials/post-card', { p }) %><% }) %></div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

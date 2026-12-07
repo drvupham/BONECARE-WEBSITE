@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: site.images.room, title: 'bác sĩ', accent: 'Đội ngũ', crumbs: [{ label: 'Bác sĩ' }], lead: 'Bác sĩ chuyên khoa giàu kinh nghiệm, trực tiếp thăm khám và theo dõi bạn suốt quá trình điều trị.' }) %>
+
+<section class="section">
+  <div class="container">
+    <% site.doctors.forEach(d => { %>
+      <article class="doctor-full reveal" id="<%= d.slug %>">
+        <div class="doctor-full__img"><img src="<%= d.image %>" alt="Chân dung <%= d.name %>" loading="lazy" width="700" height="805"></div>
+        <div>
+          <p class="doctor-card__role"><%= d.role %></p>
+          <h2><%= d.name %></h2>
+          <p class="doctor-card__field" style="font-size:1.05rem"><%= d.field %> · <%= d.years %> năm kinh nghiệm</p>
+          <p style="margin-top:18px"><%= d.bio %></p>
+          <h3 style="font-size:1.05rem;margin-top:22px;color:var(--navy-800)">Đào tạo & chứng chỉ</h3>
+          <ul class="checklist" style="margin-top:10px">
+            <% d.education.forEach(e => { %><li><%- icon('award', { size: 20 }) %><%= e %></li><% }) %>
+          </ul>
+          <a class="btn btn--outline" href="/dat-lich"><%- icon('calendar', { size: 18 }) %> Đặt lịch với bác sĩ</a>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

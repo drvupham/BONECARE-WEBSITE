@@ -1,0 +1,18 @@
+<div class="visit reveal">
+  <div class="visit__info">
+    <p class="eyebrow eyebrow--light">Đến với BONECARE</p>
+    <h2 id="visit-title" class="section-title" style="color:#fff">Địa chỉ & giờ làm việc</h2>
+    <ul class="visit__list">
+      <li><%- icon('pin', { size: 20 }) %><span><%= site.clinic.address %></span></li>
+      <li><%- icon('phone', { size: 20 }) %><span>Hotline: <a href="tel:<%= site.clinic.phoneRaw %>"><%= site.clinic.phone %></a></span></li>
+      <li><%- icon('clock', { size: 20 }) %><span><% site.clinic.hours.forEach(h => { %><%= h.days %>: <strong style="color:#fff"><%= h.time %></strong><br><% }) %></span></li>
+    </ul>
+    <div class="form-actions" style="margin-top:0">
+      <a class="btn btn--bronze" href="/dat-lich"><%- icon('calendar', { size: 18 }) %> Đặt lịch khám</a>
+      <a class="btn btn--ghost-light" href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(site.clinic.mapQuery) %>" target="_blank" rel="noopener">Chỉ đường</a>
+    </div>
+  </div>
+  <div class="visit__map">
+    <iframe title="Bản đồ đường đến <%= site.clinic.fullName %>" src="https://www.google.com/maps?q=<%= encodeURIComponent(site.clinic.mapQuery) %>&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<%
+  const nav = [
+    { href: '/chuyen-khoa', label: 'Chuyên khoa', sub: site.specialties.map(s => ({ href: '/chuyen-khoa/' + s.slug, label: s.name, icon: s.icon })) },
+    { href: '/bac-si', label: 'Bác sĩ' },
+    { href: '/gioi-thieu', label: 'Giới thiệu' },
+    { href: '/bang-gia', label: 'Bảng giá' },
+    { href: '/kien-thuc', label: 'Kiến thức' },
+  ];
+  const isActive = (href) => path === href || path.startsWith(href + '/');
+%>
+<header class="site-header" data-header>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <ul class="topbar__links">
+        <li><a href="tel:<%= site.clinic.phoneRaw %>"><%- icon('phone', { size: 14 }) %> Hotline <strong><%= site.clinic.phone %></strong></a></li>
+        <li class="hide-sm"><span><%- icon('clock', { size: 14 }) %> <%= site.clinic.hours[0].days %>: <%= site.clinic.hours[0].time %></span></li>
+        <li class="hide-sm"><a href="/lien-he">Liên hệ</a></li>
+      </ul>
+      <a class="topbar__cta" href="/dat-lich">Đặt lịch khám</a>
+    </div>
+  </div>
+
+  <div class="navbar">
+    <div class="container navbar__inner">
+      <a class="logo" href="/" aria-label="BONECARE – Trang chủ">
+        <%- include('logo') %>
+      </a>
+
+      <nav class="mainnav" aria-label="Điều hướng chính" data-nav>
+        <ul class="mainnav__list">
+          <% nav.forEach(item => { %>
+            <li class="mainnav__item<%= item.sub ? ' has-sub' : '' %>">
+              <a class="mainnav__link<%= isActive(item.href) ? ' is-active' : '' %>" href="<%= item.href %>"<% if (isActive(item.href)) { %> aria-current="page"<% } %>>
+                <%= item.label %> <%- icon(item.sub ? 'chevronDown' : 'chevron', { size: 14, class: 'mainnav__chev' }) %>
+              </a>
+              <% if (item.sub) { %>
+                <button class="submenu-toggle" type="button" aria-expanded="false" aria-label="Mở danh sách chuyên khoa" data-submenu-toggle><%- icon('chevronDown', { size: 18 }) %></button>
+                <ul class="submenu">
+                  <% item.sub.forEach(s => { %>
+                    <li><a href="<%= s.href %>"><span class="submenu__icon"><%- icon(s.icon, { size: 28 }) %></span><%= s.label %></a></li>
+                  <% }) %>
+                </ul>
+              <% } %>
+            </li>
+          <% }) %>
+          <li class="mainnav__item mainnav__item--mobile-only"><a class="mainnav__link" href="/lien-he">Liên hệ</a></li>
+          <li class="mainnav__item mainnav__item--mobile-only"><a class="btn btn--bronze btn--block" href="/dat-lich"><%- icon('calendar', { size: 18 }) %> Đặt lịch khám</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false" data-nav-toggle>
+        <span class="nav-toggle__open"><%- icon('menu', { size: 26 }) %></span>
+        <span class="nav-toggle__close"><%- icon('close', { size: 26 }) %></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">

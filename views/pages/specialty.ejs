@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: item.image, title: item.name, accent: 'Chuyên khoa', crumbs: [{ label: 'Chuyên khoa', href: '/chuyen-khoa' }, { label: item.name }], lead: item.short }) %>
+
+<section class="section">
+  <div class="container layout-aside">
+    <div>
+      <div class="prose">
+        <p style="font-size:1.15rem"><%= item.intro %></p>
+      </div>
+
+      <h2 class="section-title" style="margin-top:40px">Bệnh lý thường gặp</h2>
+      <ul class="checklist checklist--2col">
+        <% item.conditions.forEach(c => { %><li><%- icon('checkCircle', { size: 20 }) %><%= c %></li><% }) %>
+      </ul>
+
+      <h2 class="section-title" style="margin-top:24px">Phương pháp điều trị tại BONECARE</h2>
+      <ul class="checklist">
+        <% item.treatments.forEach(t => { %><li><%- icon('check', { size: 20 }) %><%= t %></li><% }) %>
+      </ul>
+
+      <div class="info-box">
+        <h3>Khi nào cần đi khám sớm?</h3>
+        <p>Đau kéo dài trên 2 tuần, đau tăng về đêm, sưng nóng đỏ khớp, tê yếu tay chân, hoặc không thể chịu lực sau chấn thương. Hãy đặt lịch để bác sĩ đánh giá kịp thời.</p>
+      </div>
+
+      <h2 class="section-title" style="margin-top:48px">Bài viết liên quan</h2>
+      <div class="post-grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">
+        <% related.forEach(p => { %><%- include('../partials/post-card', { p }) %><% }) %>
+      </div>
+    </div>
+
+    <aside class="aside-card" aria-label="Đặt lịch chuyên khoa <%= item.name %>">
+      <h2>Đặt lịch khám <%= item.name.toLowerCase() %></h2>
+      <p>Bác sĩ chuyên khoa thăm khám trực tiếp, có kết quả chẩn đoán hình ảnh trong buổi.</p>
+      <ul>
+        <li><%- icon('clock', { size: 18 }) %><span><%= site.clinic.hours[0].days %>: <%= site.clinic.hours[0].time %></span></li>
+        <li><%- icon('phone', { size: 18 }) %><a href="tel:<%= site.clinic.phoneRaw %>"><%= site.clinic.phone %></a></li>
+      </ul>
+      <a class="btn btn--bronze btn--block" href="/dat-lich?chuyen_khoa=<%= item.slug %>"><%- icon('calendar', { size: 18 }) %> Đặt lịch khám</a>
+      <a class="btn btn--zalo btn--block" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener"><%- icon('message', { size: 18 }) %> Hỏi bác sĩ qua Zalo</a>
+
+      <h2 style="margin-top:28px;font-size:1.05rem">Chuyên khoa khác</h2>
+      <ul>
+        <% site.specialties.filter(s => s.slug !== item.slug).forEach(s => { %><li><%- icon('chevron', { size: 16 }) %><a href="/chuyen-khoa/<%= s.slug %>"><%= s.name %></a></li><% }) %>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

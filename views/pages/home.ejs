@@ -1,0 +1,227 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero" style="--hero-img: url('<%= site.images.hero %>')" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero__inner">
+      <h1 id="hero-title" class="hero__title"><span class="text-bronze">Chuyên khoa</span> Cơ Xương Khớp</h1>
+      <p class="hero__lead">Chúng tôi giúp bạn hết đau, vận động trở lại và sống khỏe mỗi ngày.</p>
+      <a class="link-arrow hero__link" href="/dat-lich">Đặt lịch tư vấn với bác sĩ <%- icon('arrow', { size: 16 }) %></a>
+
+      <form class="hero__finder" action="/chuyen-khoa" method="get" data-finder>
+        <label for="concern">Bạn đang gặp vấn đề gì?</label>
+        <div class="select-wrap">
+          <select id="concern" name="v">
+            <option value="">Chọn . . .</option>
+            <% site.concerns.forEach(c => { %><option value="<%= c.to %>"><%= c.label %></option><% }) %>
+          </select>
+          <%- icon('chevronDown', { size: 18 }) %>
+        </div>
+        <noscript><button class="btn btn--bronze" type="submit">Xem</button></noscript>
+      </form>
+    </div>
+  </div>
+
+  <div class="hero__badge">
+    <div class="hero__badge-seal" aria-hidden="true">15+<small>NĂM</small></div>
+    <div>
+      <strong>Bác sĩ Chuyên khoa II</strong>
+      <span>Chấn thương chỉnh hình trực tiếp khám</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="container strip__inner">
+    <span><%= site.clinic.slogan %></span>
+    <span class="strip__sep" aria-hidden="true"></span>
+    <a href="/gioi-thieu">Về BONECARE <%- icon('arrow', { size: 14 }) %></a>
+  </div>
+</div>
+
+<!-- Dịch vụ thế mạnh -->
+<section class="section" aria-labelledby="exp-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="exp-title" class="section-title">Dịch vụ thế mạnh</h2>
+        <p class="section-sub">Giải pháp trọn vẹn cho bệnh lý cơ xương khớp, từ chẩn đoán đến phục hồi.</p>
+      </div>
+      <a class="btn-tag" href="/dat-lich">Tư vấn với bác sĩ <%- icon('arrow', { size: 16 }) %></a>
+    </div>
+    <div class="expertise">
+      <% site.services.forEach((s, i) => { %>
+        <article class="reveal" style="transition-delay: <%= i * 80 %>ms">
+          <div class="expertise__icon"><%- icon(s.icon, { size: 36, stroke: 1.5 }) %></div>
+          <h3><%= s.title %></h3>
+          <p><%= s.text %></p>
+          <a class="link-arrow" href="/bang-gia">Xem chi tiết <span class="visually-hidden"><%= s.title %></span> <%- icon('arrow', { size: 16 }) %></a>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<div class="container"><hr class="divider"></div>
+
+<!-- Chuyên khoa -->
+<section class="section" aria-labelledby="spec-title">
+  <div class="container">
+    <div class="bracket-head">
+      <h2 id="spec-title" class="bracket-title">Chuyên khoa</h2>
+      <p class="bracket-text">BONECARE điều trị chuyên sâu <strong>các bệnh lý cơ xương khớp</strong> theo từng vùng cơ thể, từ <strong>khớp háng, khớp gối</strong> đến <strong>cột sống</strong> và <strong>chấn thương thể thao</strong>.</p>
+    </div>
+    <div class="spec-grid">
+      <% site.specialties.forEach((s, i) => { %>
+        <a class="spec-card reveal" href="/chuyen-khoa/<%= s.slug %>" style="transition-delay: <%= (i % 3) * 80 %>ms">
+          <img src="<%= s.image.replace('w=1200', 'w=800') %>" alt="" loading="lazy" width="800" height="600">
+          <span class="spec-card__icon"><%- icon(s.icon, { size: 46 }) %></span>
+          <span class="spec-card__name"><%= s.name %></span>
+          <span class="spec-card__more">Tìm hiểu thêm <%- icon('arrow', { size: 14 }) %></span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Số liệu -->
+<section class="section section--navy" aria-label="Con số nổi bật">
+  <div class="container">
+    <div class="stats">
+      <% site.stats.forEach(s => { %>
+        <div class="stat reveal">
+          <p class="stat__value" data-count="<%= s.value %>"><%= s.value %></p>
+          <p class="stat__label"><%= s.label %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Vì sao chọn -->
+<section class="section" aria-labelledby="why-title">
+  <div class="container split">
+    <div class="split__media reveal">
+      <img src="<%= site.images.consult %>" alt="Bác sĩ BONECARE tư vấn cho bệnh nhân lớn tuổi" loading="lazy" width="1400" height="1190">
+      <div class="split__float"><strong>1 buổi</strong><span>Khám, chụp phim và có kết quả ngay trong buổi</span></div>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow">Vì sao chọn BONECARE</p>
+      <h2 id="why-title" class="section-title">Điều trị đúng nguyên nhân, không chỉ giảm đau tạm thời</h2>
+      <p>Mỗi bệnh nhân được bác sĩ chuyên khoa thăm khám trực tiếp, giải thích rõ tình trạng bằng hình ảnh và cùng lựa chọn phương pháp điều trị phù hợp với tuổi, công việc và mong muốn vận động.</p>
+      <ul class="checklist checklist--2col">
+        <li><%- icon('checkCircle', { size: 20 }) %>Bác sĩ chuyên khoa khám trực tiếp</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>X-quang, siêu âm, DEXA tại chỗ</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>Ưu tiên điều trị bảo tồn</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>Báo giá rõ trước khi làm</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>Theo dõi sau điều trị qua Zalo</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>Phục hồi chức năng cùng nơi</li>
+      </ul>
+      <a class="btn btn--navy" href="/gioi-thieu">Tìm hiểu về phòng khám <%- icon('arrow', { size: 18 }) %></a>
+    </div>
+  </div>
+</section>
+
+<!-- Quy trình -->
+<section class="section section--navy" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow eyebrow--light">Quy trình khám</p>
+        <h2 id="process-title" class="section-title" style="color:#fff">4 bước đơn giản, không chờ đợi</h2>
+      </div>
+      <a class="btn btn--bronze" href="/dat-lich"><%- icon('calendar', { size: 18 }) %> Đặt lịch ngay</a>
+    </div>
+    <ol class="steps">
+      <% site.process.forEach(p => { %>
+        <li class="step reveal"><h3><%= p.title %></h3><p><%= p.text %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<!-- Bác sĩ -->
+<section class="section section--soft" aria-labelledby="doc-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="doc-title" class="section-title">Đội ngũ bác sĩ</h2>
+        <p class="section-sub">Bác sĩ chuyên khoa chấn thương chỉnh hình, cơ xương khớp và phục hồi chức năng.</p>
+      </div>
+      <a class="btn-tag" href="/bac-si">Xem tất cả bác sĩ <%- icon('arrow', { size: 16 }) %></a>
+    </div>
+    <div class="doctor-grid">
+      <% site.doctors.forEach(d => { %>
+        <article class="doctor-card reveal">
+          <div class="doctor-card__img"><img src="<%= d.image %>" alt="Chân dung <%= d.name %>" loading="lazy" width="700" height="770"></div>
+          <div class="doctor-card__body">
+            <p class="doctor-card__role"><%= d.role %></p>
+            <h3><%= d.name %></h3>
+            <p class="doctor-card__field"><%= d.field %></p>
+            <span class="doctor-card__years"><%- icon('award', { size: 18 }) %> <%= d.years %> năm kinh nghiệm</span>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Cảm nhận -->
+<section class="section section--warm" aria-labelledby="testi-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="testi-title" class="section-title">Bệnh nhân nói gì về BONECARE</h2>
+        <p class="section-sub">Những chia sẻ thật từ người bệnh đã điều trị tại phòng khám.</p>
+      </div>
+    </div>
+    <div class="testi-grid">
+      <% site.testimonials.forEach(t => { %>
+        <figure class="testi reveal">
+          <%- icon('quote', { size: 32 }) %>
+          <blockquote><%= t.text %></blockquote>
+          <figcaption><strong><%= t.name %></strong><span><%= t.place %></span></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- Kiến thức -->
+<section class="section" aria-labelledby="blog-title">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 id="blog-title" class="section-title">Kiến thức cơ xương khớp</h2>
+        <p class="section-sub">Bài viết từ bác sĩ BONECARE giúp bạn hiểu đúng và chủ động chăm sóc xương khớp.</p>
+      </div>
+      <a class="btn-tag" href="/kien-thuc">Xem tất cả bài viết <%- icon('arrow', { size: 16 }) %></a>
+    </div>
+    <div class="post-grid">
+      <% site.posts.slice(0, 3).forEach(p => { %><%- include('../partials/post-card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ + địa chỉ -->
+<section class="section section--soft" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head"><h2 id="faq-title" class="section-title">Câu hỏi thường gặp</h2></div>
+    <div class="faq">
+      <% site.faqs.forEach((f, i) => { %>
+        <details<%= i === 0 ? ' open' : '' %>>
+          <summary><%= f.q %> <%- icon('plus', { size: 22 }) %></summary>
+          <p><%= f.a %></p>
+        </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="visit-title">
+  <div class="container">
+    <%- include('../partials/visit') %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

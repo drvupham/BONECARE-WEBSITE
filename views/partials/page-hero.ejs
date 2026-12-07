@@ -1,0 +1,14 @@
+<section class="page-hero" style="--hero-img: url('<%= image %>')">
+  <div class="container page-hero__inner">
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <ol>
+        <li><a href="/">Trang chủ</a></li>
+        <% (crumbs || []).forEach((c, i) => { %>
+          <li><% if (c.href) { %><a href="<%= c.href %>"><%= c.label %></a><% } else { %><span aria-current="page"><%= c.label %></span><% } %></li>
+        <% }) %>
+      </ol>
+    </nav>
+    <h1 class="page-hero__title"><% if (typeof accent !== 'undefined' && accent) { %><span class="text-bronze"><%= accent %></span> <% } %><%= title %></h1>
+    <% if (typeof lead !== 'undefined' && lead) { %><p class="page-hero__lead"><%= lead %></p><% } %>
+  </div>
+</section>

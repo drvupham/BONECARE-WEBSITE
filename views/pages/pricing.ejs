@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: site.images.room, title: 'dịch vụ', accent: 'Bảng giá', crumbs: [{ label: 'Bảng giá' }], lead: 'Chi phí minh bạch. Bác sĩ luôn báo trước chi phí để bạn chủ động lựa chọn.' }) %>
+
+<section class="section">
+  <div class="container layout-aside">
+    <div>
+      <% site.pricing.forEach(g => { %>
+        <div class="price-group reveal">
+          <h2><%= g.group %></h2>
+          <table class="price-table">
+            <thead><tr><th scope="col">Dịch vụ</th><th scope="col">Giá tham khảo</th></tr></thead>
+            <tbody>
+              <% g.items.forEach(it => { %><tr><td><%= it.name %></td><td><%= it.price %></td></tr><% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% }) %>
+      <p class="form-note">Giá có thể thay đổi tùy tình trạng bệnh và vật tư sử dụng. Vui lòng liên hệ hotline để được báo giá chính xác.</p>
+    </div>
+    <aside class="aside-card" aria-label="Tư vấn chi phí">
+      <h2>Cần tư vấn chi phí?</h2>
+      <p>Gửi tình trạng của bạn qua Zalo, nhân viên sẽ tư vấn dịch vụ phù hợp và báo giá trước.</p>
+      <a class="btn btn--zalo btn--block" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener"><%- icon('message', { size: 18 }) %> Nhắn Zalo</a>
+      <a class="btn btn--bronze btn--block" href="/dat-lich"><%- icon('calendar', { size: 18 }) %> Đặt lịch khám</a>
+      <ul>
+        <li><%- icon('check', { size: 18 }) %>Không phát sinh chi phí ngoài báo giá</li>
+        <li><%- icon('check', { size: 18 }) %>Hóa đơn, chứng từ đầy đủ</li>
+        <li><%- icon('check', { size: 18 }) %>Thanh toán tiền mặt, chuyển khoản, thẻ</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

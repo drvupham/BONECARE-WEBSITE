@@ -1,0 +1,13 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: site.images.rehab, title: 'cơ xương khớp', accent: 'Kiến thức', crumbs: [{ label: 'Kiến thức' }], lead: 'Bài viết từ bác sĩ BONECARE giúp bạn hiểu đúng và chủ động chăm sóc xương khớp.' }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="post-grid">
+      <% site.posts.forEach(p => { %><%- include('../partials/post-card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

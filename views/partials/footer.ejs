@@ -1,0 +1,69 @@
+</main>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="container cta-band__inner">
+    <div>
+      <p class="eyebrow eyebrow--light">Đừng để cơn đau kéo dài</p>
+      <h2 id="cta-title" class="cta-band__title">Đặt lịch khám với bác sĩ chuyên khoa ngay hôm nay</h2>
+      <p class="cta-band__text">Nhân viên BONECARE xác nhận lịch hẹn trong 15 phút (giờ hành chính).</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--bronze btn--lg" href="/dat-lich"><%- icon('calendar', { size: 20 }) %> Đặt lịch khám</a>
+      <a class="btn btn--ghost-light btn--lg" href="tel:<%= site.clinic.phoneRaw %>"><%- icon('phone', { size: 20 }) %> <%= site.clinic.phone %></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="logo" href="/" aria-label="BONECARE – Trang chủ"><%- include('logo') %></a>
+      <p><%= site.clinic.fullName %>. <%= site.clinic.slogan %>.</p>
+      <ul class="footer__social" aria-label="Mạng xã hội">
+        <li><a href="<%= site.clinic.facebook %>" aria-label="Facebook BONECARE" rel="noopener" target="_blank"><%- icon('facebook', { size: 20 }) %></a></li>
+        <li><a href="<%= site.clinic.youtube %>" aria-label="YouTube BONECARE" rel="noopener" target="_blank"><%- icon('youtube', { size: 20 }) %></a></li>
+        <li><a href="<%= site.clinic.tiktok %>" aria-label="TikTok BONECARE" rel="noopener" target="_blank"><%- icon('tiktok', { size: 20 }) %></a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Chuyên khoa</h2>
+      <ul class="footer__list">
+        <% site.specialties.forEach(s => { %><li><a href="/chuyen-khoa/<%= s.slug %>"><%= s.name %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Phòng khám</h2>
+      <ul class="footer__list">
+        <li><a href="/gioi-thieu">Giới thiệu</a></li>
+        <li><a href="/bac-si">Đội ngũ bác sĩ</a></li>
+        <li><a href="/bang-gia">Bảng giá</a></li>
+        <li><a href="/kien-thuc">Kiến thức</a></li>
+        <li><a href="/dat-lich">Đặt lịch khám</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Liên hệ</h2>
+      <ul class="footer__contact">
+        <li><%- icon('pin', { size: 18 }) %><span><%= site.clinic.address %></span></li>
+        <li><%- icon('phone', { size: 18 }) %><a href="tel:<%= site.clinic.phoneRaw %>"><%= site.clinic.phone %></a></li>
+        <li><%- icon('mail', { size: 18 }) %><a href="mailto:<%= site.clinic.email %>"><%= site.clinic.email %></a></li>
+        <li><%- icon('clock', { size: 18 }) %><span><% site.clinic.hours.forEach(h => { %><%= h.days %>: <%= h.time %><br><% }) %></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>© <%= year %> <%= site.clinic.fullName %>. <%= site.clinic.license %></p>
+      <p>Thông tin trên website chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="float-contact" aria-label="Liên hệ nhanh">
+  <a class="float-contact__btn float-contact__btn--zalo" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho BONECARE">Zalo</a>
+  <a class="float-contact__btn float-contact__btn--phone" href="tel:<%= site.clinic.phoneRaw %>" aria-label="Gọi hotline <%= site.clinic.phone %>"><%- icon('phone', { size: 22 }) %></a>
+</div>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>

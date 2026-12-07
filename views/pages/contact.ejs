@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: site.images.about, title: 'BONECARE', accent: 'Liên hệ', crumbs: [{ label: 'Liên hệ' }], lead: 'Gọi hotline, nhắn Zalo hoặc ghé trực tiếp phòng khám. Chúng tôi luôn sẵn sàng hỗ trợ bạn.' }) %>
+
+<section class="section">
+  <div class="container">
+    <%- include('../partials/visit') %>
+    <div class="values" style="margin-top:56px">
+      <a class="value reveal" href="tel:<%= site.clinic.phoneRaw %>" style="text-decoration:none"><%- icon('phone', { size: 32, stroke: 1.5 }) %><h3>Hotline</h3><p><%= site.clinic.phone %></p></a>
+      <a class="value reveal" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener" style="text-decoration:none"><%- icon('message', { size: 32, stroke: 1.5 }) %><h3>Zalo</h3><p>Nhắn tin tư vấn & đặt lịch</p></a>
+      <a class="value reveal" href="mailto:<%= site.clinic.email %>" style="text-decoration:none"><%- icon('mail', { size: 32, stroke: 1.5 }) %><h3>Email</h3><p><%= site.clinic.email %></p></a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,105 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%- include('../partials/page-hero', { image: site.images.about, title: 'khám', accent: 'Đặt lịch', crumbs: [{ label: 'Đặt lịch khám' }], lead: 'Điền thông tin, hệ thống soạn sẵn tin nhắn để bạn gửi Zalo cho phòng khám chỉ với một lần dán.' }) %>
+
+<section class="section">
+  <div class="container booking">
+    <div class="form-card">
+      <form data-booking data-zalo="<%= site.clinic.zalo %>" novalidate>
+        <h2>Thông tin đặt lịch</h2>
+        <p class="form-note" style="margin:0 0 24px">Các mục có dấu <span class="req" style="color:var(--danger)">*</span> là bắt buộc.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Họ và tên <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+            <span class="error" id="name-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Số điện thoại <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="phone-hint phone-err">
+            <span class="hint" id="phone-hint">Số này dùng để phòng khám gọi xác nhận lịch.</span>
+            <span class="error" id="phone-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="age">Năm sinh</label>
+            <input id="age" name="age" type="text" inputmode="numeric" maxlength="4" autocomplete="bday-year" placeholder="Ví dụ: 1968">
+          </div>
+          <div class="field">
+            <label for="specialty">Chuyên khoa <span class="req">*</span></label>
+            <select id="specialty" name="specialty" required aria-describedby="specialty-err">
+              <option value="">Chọn chuyên khoa</option>
+              <% site.specialties.forEach(s => { %><option value="<%= s.name %>"<%= preselect === s.slug ? ' selected' : '' %>><%= s.name %></option><% }) %>
+              <option value="Chưa rõ, cần bác sĩ tư vấn">Chưa rõ, cần bác sĩ tư vấn</option>
+            </select>
+            <span class="error" id="specialty-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="date">Ngày khám mong muốn <span class="req">*</span></label>
+            <input id="date" name="date" type="date" required aria-describedby="date-err">
+            <span class="error" id="date-err" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="time">Buổi</label>
+            <select id="time" name="time">
+              <option value="">Bất kỳ</option>
+              <option>Sáng (7:00 – 11:30)</option>
+              <option>Chiều (13:30 – 17:00)</option>
+              <option>Tối (17:00 – 20:00)</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="note">Mô tả triệu chứng</label>
+            <textarea id="note" name="note" maxlength="500" placeholder="Ví dụ: đau gối phải 3 tháng, đau nhiều khi lên cầu thang"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn--bronze btn--lg" type="submit"><%- icon('message', { size: 20 }) %> Tạo tin nhắn đặt lịch</button>
+        </div>
+        <p class="form-note">Thông tin chỉ dùng để phòng khám liên hệ xác nhận lịch hẹn, không chia sẻ cho bên thứ ba.</p>
+      </form>
+
+      <div class="done" data-done aria-live="polite">
+        <div class="done__icon"><%- icon('check', { size: 32, stroke: 2.4 }) %></div>
+        <h2>Chỉ còn một bước nữa</h2>
+        <ol>
+          <li>Bấm <strong>Mở Zalo BONECARE</strong> bên dưới.</li>
+          <li>Dán nội dung đã sao chép vào ô chat và bấm gửi.</li>
+          <li>Phòng khám sẽ xác nhận lịch hẹn với bạn trong 15 phút (giờ hành chính).</li>
+        </ol>
+        <p class="copy-status" data-copy-status></p>
+        <pre data-message></pre>
+        <div class="form-actions" style="margin-top:0">
+          <a class="btn btn--zalo btn--lg" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener"><%- icon('message', { size: 20 }) %> Mở Zalo BONECARE</a>
+          <button class="btn btn--outline" type="button" data-copy><%- icon('copy', { size: 18 }) %> Sao chép lại</button>
+        </div>
+        <p class="form-note">Không dùng Zalo? Gọi ngay <a href="tel:<%= site.clinic.phoneRaw %>"><strong><%= site.clinic.phone %></strong></a> · <button type="button" data-again style="background:none;border:0;color:var(--link);padding:0;text-decoration:underline;cursor:pointer">Sửa thông tin</button></p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="visit__info" style="margin-bottom:24px">
+        <h2 class="section-title" style="color:#fff;font-size:1.5rem">Đặt lịch nhanh</h2>
+        <p>Bạn cũng có thể gọi trực tiếp hoặc nhắn Zalo cho phòng khám.</p>
+        <div class="form-actions" style="margin-top:16px">
+          <a class="btn btn--bronze btn--block" href="tel:<%= site.clinic.phoneRaw %>"><%- icon('phone', { size: 18 }) %> Gọi <%= site.clinic.phone %></a>
+          <a class="btn btn--zalo btn--block" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener"><%- icon('message', { size: 18 }) %> Nhắn Zalo</a>
+        </div>
+        <ul class="visit__list" style="margin-bottom:0">
+          <li><%- icon('pin', { size: 20 }) %><span><%= site.clinic.address %></span></li>
+          <li><%- icon('clock', { size: 20 }) %><span><% site.clinic.hours.forEach(h => { %><%= h.days %>: <%= h.time %><br><% }) %></span></li>
+        </ul>
+      </div>
+      <div class="info-box" style="margin:0">
+        <h3>Khi đi khám, nhớ mang theo</h3>
+        <ul class="checklist" style="margin:12px 0 0">
+          <li><%- icon('check', { size: 18 }) %>Căn cước công dân</li>
+          <li><%- icon('check', { size: 18 }) %>Phim X-quang, MRI, kết quả xét nghiệm cũ</li>
+          <li><%- icon('check', { size: 18 }) %>Đơn thuốc đang dùng</li>
+          <li><%- icon('check', { size: 18 }) %>Quần áo rộng, dễ khám khớp</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
