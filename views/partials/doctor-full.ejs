@@ -1,0 +1,18 @@
+<article class="doctor-full reveal" id="<%= d.slug %>">
+  <div class="doctor-full__img">
+    <% if (d.image) { %><img src="<%= d.image %>" alt="Chân dung <%= d.name %>" loading="lazy" width="700" height="805">
+    <% } else { %><div class="doctor-full__placeholder" aria-hidden="true"><%- include('logo') %></div><% } %>
+  </div>
+  <div>
+    <p class="doctor-card__role"><%= d.role %></p>
+    <h2><%= d.name %></h2>
+    <p class="doctor-card__field" style="font-size:1.05rem"><%= d.field %> · <%= d.years %> năm kinh nghiệm</p>
+    <p style="margin-top:18px"><%= d.bio %></p>
+    <% if (d.education && d.education.length) { %>
+    <ul class="checklist" style="margin-top:10px">
+      <% d.education.forEach(e => { %><li><%- icon('award', { size: 20 }) %><%= e %></li><% }) %>
+    </ul>
+    <% } %>
+    <a class="btn btn--outline" href="/dat-lich"><%- icon('calendar', { size: 18 }) %> Đặt lịch với bác sĩ</a>
+  </div>
+</article>

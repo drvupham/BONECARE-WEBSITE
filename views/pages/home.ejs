@@ -8,24 +8,28 @@
       <p class="hero__lead">Chúng tôi giúp bạn hết đau, vận động trở lại và sống khỏe mỗi ngày.</p>
       <a class="link-arrow hero__link" href="/dat-lich">Đặt lịch tư vấn với bác sĩ <%- icon('arrow', { size: 16 }) %></a>
 
-      <form class="hero__finder" action="/chuyen-khoa" method="get" data-finder>
+      <form class="hero__finder" action="/dat-lich" method="get" data-finder autocomplete="off">
         <label for="concern">Bạn đang gặp vấn đề gì?</label>
-        <div class="select-wrap">
-          <select id="concern" name="v">
-            <option value="">Chọn . . .</option>
-            <% site.concerns.forEach(c => { %><option value="<%= c.to %>"><%= c.label %></option><% }) %>
-          </select>
-          <%- icon('chevronDown', { size: 18 }) %>
+        <div class="combo" data-combo>
+          <input id="concern" name="trieu_chung" type="text" maxlength="200"
+                 placeholder="Nhập triệu chứng, ví dụ: đau gối khi leo cầu thang"
+                 role="combobox" aria-expanded="false" aria-controls="concern-list" aria-autocomplete="list" data-combo-input>
+          <button class="combo__go" type="submit" aria-label="Tìm hướng khám phù hợp"><%- icon('arrow', { size: 20 }) %></button>
+          <ul class="combo__list" id="concern-list" role="listbox" aria-label="Gợi ý vấn đề thường gặp" hidden data-combo-list>
+            <% site.concerns.forEach(c => { %>
+              <li role="option" id="opt-<%= c.to %>" data-to="<%= c.to %>" data-label="<%= c.label %>"><%- icon('chevron', { size: 16 }) %><span><%= c.label %></span></li>
+            <% }) %>
+            <li class="combo__empty" data-combo-empty hidden>Không có gợi ý trùng. Nhấn Enter để đặt lịch với mô tả của bạn.</li>
+          </ul>
         </div>
-        <noscript><button class="btn btn--bronze" type="submit">Xem</button></noscript>
       </form>
     </div>
   </div>
 
   <div class="hero__badge">
-    <div class="hero__badge-seal" aria-hidden="true">15+<small>NĂM</small></div>
+    <div class="hero__badge-seal" aria-hidden="true"><%= site.clinic.years %><small>NĂM</small></div>
     <div>
-      <strong>Bác sĩ Chuyên khoa II</strong>
+      <strong><%= site.doctors[0].name %></strong>
       <span>Chấn thương chỉnh hình trực tiếp khám</span>
     </div>
   </div>
@@ -75,7 +79,7 @@
       <% site.specialties.forEach((s, i) => { %>
         <a class="spec-card reveal" href="/chuyen-khoa/<%= s.slug %>" style="transition-delay: <%= (i % 3) * 80 %>ms">
           <img src="<%= s.image.replace('w=1200', 'w=800') %>" alt="" loading="lazy" width="800" height="600">
-          <span class="spec-card__icon"><%- icon(s.icon, { size: 46 }) %></span>
+          <span class="spec-card__icon<%= s.art ? ' has-art' : '' %>"><%- specArt(s, 46) %></span>
           <span class="spec-card__name"><%= s.name %></span>
           <span class="spec-card__more">Tìm hiểu thêm <%- icon('arrow', { size: 14 }) %></span>
         </a>
@@ -85,6 +89,7 @@
 </section>
 
 <!-- Số liệu -->
+<% if (site.stats.length) { %>
 <section class="section section--navy" aria-label="Con số nổi bật">
   <div class="container">
     <div class="stats">
@@ -97,13 +102,14 @@
     </div>
   </div>
 </section>
+<% } %>
 
 <!-- Vì sao chọn -->
 <section class="section" aria-labelledby="why-title">
   <div class="container split">
     <div class="split__media reveal">
       <img src="<%= site.images.consult %>" alt="Bác sĩ BONECARE tư vấn cho bệnh nhân lớn tuổi" loading="lazy" width="1400" height="1190">
-      <div class="split__float"><strong>1 buổi</strong><span>Khám, chụp phim và có kết quả ngay trong buổi</span></div>
+      <div class="split__float"><strong>1 buổi</strong><span>Khám, siêu âm và có kết quả ngay trong buổi</span></div>
     </div>
     <div class="reveal">
       <p class="eyebrow">Vì sao chọn BONECARE</p>
@@ -111,11 +117,11 @@
       <p>Mỗi bệnh nhân được bác sĩ chuyên khoa thăm khám trực tiếp, giải thích rõ tình trạng bằng hình ảnh và cùng lựa chọn phương pháp điều trị phù hợp với tuổi, công việc và mong muốn vận động.</p>
       <ul class="checklist checklist--2col">
         <li><%- icon('checkCircle', { size: 20 }) %>Bác sĩ chuyên khoa khám trực tiếp</li>
-        <li><%- icon('checkCircle', { size: 20 }) %>X-quang, siêu âm, DEXA tại chỗ</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>Siêu âm cơ xương khớp tại chỗ</li>
         <li><%- icon('checkCircle', { size: 20 }) %>Ưu tiên điều trị bảo tồn</li>
         <li><%- icon('checkCircle', { size: 20 }) %>Báo giá rõ trước khi làm</li>
         <li><%- icon('checkCircle', { size: 20 }) %>Theo dõi sau điều trị qua Zalo</li>
-        <li><%- icon('checkCircle', { size: 20 }) %>Phục hồi chức năng cùng nơi</li>
+        <li><%- icon('checkCircle', { size: 20 }) %>Hướng dẫn bài tập phục hồi</li>
       </ul>
       <a class="btn btn--navy" href="/gioi-thieu">Tìm hiểu về phòng khám <%- icon('arrow', { size: 18 }) %></a>
     </div>
@@ -145,28 +151,17 @@
   <div class="container">
     <div class="section-head">
       <div>
-        <h2 id="doc-title" class="section-title">Đội ngũ bác sĩ</h2>
-        <p class="section-sub">Bác sĩ chuyên khoa chấn thương chỉnh hình, cơ xương khớp và phục hồi chức năng.</p>
+        <h2 id="doc-title" class="section-title">Bác sĩ phụ trách chuyên môn</h2>
+        <p class="section-sub">Hơn <%= site.clinic.years %> năm trong lĩnh vực chấn thương chỉnh hình, cơ xương khớp.</p>
       </div>
-      <a class="btn-tag" href="/bac-si">Xem tất cả bác sĩ <%- icon('arrow', { size: 16 }) %></a>
+      <a class="btn-tag" href="/bac-si">Xem hồ sơ bác sĩ <%- icon('arrow', { size: 16 }) %></a>
     </div>
-    <div class="doctor-grid">
-      <% site.doctors.forEach(d => { %>
-        <article class="doctor-card reveal">
-          <div class="doctor-card__img"><img src="<%= d.image %>" alt="Chân dung <%= d.name %>" loading="lazy" width="700" height="770"></div>
-          <div class="doctor-card__body">
-            <p class="doctor-card__role"><%= d.role %></p>
-            <h3><%= d.name %></h3>
-            <p class="doctor-card__field"><%= d.field %></p>
-            <span class="doctor-card__years"><%- icon('award', { size: 18 }) %> <%= d.years %> năm kinh nghiệm</span>
-          </div>
-        </article>
-      <% }) %>
-    </div>
+    <% site.doctors.forEach(d => { %><%- include('../partials/doctor-full', { d }) %><% }) %>
   </div>
 </section>
 
 <!-- Cảm nhận -->
+<% if (site.testimonials.length) { %>
 <section class="section section--warm" aria-labelledby="testi-title">
   <div class="container">
     <div class="section-head">
@@ -186,6 +181,7 @@
     </div>
   </div>
 </section>
+<% } %>
 
 <!-- Kiến thức -->
 <section class="section" aria-labelledby="blog-title">

@@ -35,7 +35,7 @@
       <h2 class="footer__title">Phòng khám</h2>
       <ul class="footer__list">
         <li><a href="/gioi-thieu">Giới thiệu</a></li>
-        <li><a href="/bac-si">Đội ngũ bác sĩ</a></li>
+        <li><a href="/bac-si">Bác sĩ</a></li>
         <li><a href="/bang-gia">Bảng giá</a></li>
         <li><a href="/kien-thuc">Kiến thức</a></li>
         <li><a href="/dat-lich">Đặt lịch khám</a></li>
@@ -46,14 +46,14 @@
       <ul class="footer__contact">
         <li><%- icon('pin', { size: 18 }) %><span><%= site.clinic.address %></span></li>
         <li><%- icon('phone', { size: 18 }) %><a href="tel:<%= site.clinic.phoneRaw %>"><%= site.clinic.phone %></a></li>
-        <li><%- icon('mail', { size: 18 }) %><a href="mailto:<%= site.clinic.email %>"><%= site.clinic.email %></a></li>
+        <% if (site.clinic.email) { %><li><%- icon('mail', { size: 18 }) %><a href="mailto:<%= site.clinic.email %>"><%= site.clinic.email %></a></li><% } %>
         <li><%- icon('clock', { size: 18 }) %><span><% site.clinic.hours.forEach(h => { %><%= h.days %>: <%= h.time %><br><% }) %></span></li>
       </ul>
     </div>
   </div>
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
-      <p>© <%= year %> <%= site.clinic.fullName %>. <%= site.clinic.license %></p>
+      <p>© <%= year %> <%= site.clinic.fullName %>.<% if (site.clinic.license) { %> <%= site.clinic.license %><% } %></p>
       <p>Thông tin trên website chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ.</p>
     </div>
   </div>
@@ -64,6 +64,7 @@
   <a class="float-contact__btn float-contact__btn--phone" href="tel:<%= site.clinic.phoneRaw %>" aria-label="Gọi hotline <%= site.clinic.phone %>"><%- icon('phone', { size: 22 }) %></a>
 </div>
 
+<script src="/js/symptoms.js" defer></script>
 <script src="/js/main.js" defer></script>
 </body>
 </html>

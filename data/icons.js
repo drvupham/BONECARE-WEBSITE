@@ -40,7 +40,9 @@ const specialty = {
   knee: '<path d="M18 4v14c0 3 2 5 6 5s6-2 6-5V4"/><path d="M18 30c0-3 2-4 6-4s6 1 6 4v14M18 30v14"/><ellipse cx="33" cy="24" rx="3" ry="4"/>',
   spine: '<rect x="18" y="3" width="12" height="6" rx="2.5"/><rect x="17" y="12" width="14" height="6" rx="2.5"/><rect x="16" y="21" width="16" height="6" rx="2.5"/><rect x="17" y="30" width="14" height="6" rx="2.5"/><path d="M20 39l4 6 4-6"/><path d="M14 15h3M31 15h3M13 24h3M32 24h3"/>',
   crutch: '<path d="M14 6l10 34M34 6L24 40"/><path d="M10 7l8-2M30 5l8 2"/><path d="M17 20l5-1M31 20l-5-1"/><path d="M21 44h6"/>',
+  shoulder: '<circle cx="30" cy="14" r="5"/><path d="M8 12c6-2 13-2 19 0"/><path d="M26 18c-1 6 0 12 2 18l3 8"/><path d="M35 16c3 3 4 8 3 13"/><path d="M18 13c-2 6-3 12-3 19"/>',
   foot: '<path d="M19 4c-2 8-4 14-4 22 0 9 3 16 9 18 4 1 8-1 9-5 1-5-3-8-4-13-1-4 0-8 0-12"/><circle cx="31" cy="9" r="2"/><circle cx="35" cy="12" r="1.6"/><circle cx="37" cy="16" r="1.3"/><circle cx="27" cy="7" r="2.2"/>',
+  rehab: '<circle cx="18" cy="8" r="3.5"/><path d="M18 12v14l-6 16M18 26l6 16"/><path d="M18 16l-8 6M18 16l10 4"/><path d="M32 14v26M28 18h8M28 36h8"/>',
   sport: '<circle cx="30" cy="7" r="3.5"/><path d="M14 18l8-4 6 3-4 9 7 5-3 10"/><path d="M24 26l-6 7-8-1"/><path d="M28 17l6 6 6-2"/>',
 };
 

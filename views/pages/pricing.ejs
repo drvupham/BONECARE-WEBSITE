@@ -9,14 +9,14 @@
         <div class="price-group reveal">
           <h2><%= g.group %></h2>
           <table class="price-table">
-            <thead><tr><th scope="col">Dịch vụ</th><th scope="col">Giá tham khảo</th></tr></thead>
+            <thead><tr><th scope="col">Dịch vụ</th><th scope="col">Chi phí</th></tr></thead>
             <tbody>
               <% g.items.forEach(it => { %><tr><td><%= it.name %></td><td><%= it.price %></td></tr><% }) %>
             </tbody>
           </table>
         </div>
       <% }) %>
-      <p class="form-note">Giá có thể thay đổi tùy tình trạng bệnh và vật tư sử dụng. Vui lòng liên hệ hotline để được báo giá chính xác.</p>
+      <p class="form-note">Chi phí tùy tình trạng bệnh và vật tư sử dụng. Vui lòng gọi hotline hoặc nhắn Zalo để được báo giá trước khi khám.</p>
     </div>
     <aside class="aside-card" aria-label="Tư vấn chi phí">
       <h2>Cần tư vấn chi phí?</h2>

@@ -44,11 +44,84 @@
     });
   });
 
-  /* ---- Ô chọn “Bạn đang gặp vấn đề gì?” ---- */
-  var finder = document.querySelector('[data-finder] select');
-  if (finder) {
-    finder.addEventListener('change', function () {
-      if (finder.value) window.location.href = '/chuyen-khoa/' + finder.value;
+  /* ---- Ô “Bạn đang gặp vấn đề gì?”: tự nhập + gợi ý bên dưới ---- */
+  var combo = document.querySelector('[data-combo]');
+  if (combo) {
+    var cInput = combo.querySelector('[data-combo-input]');
+    var cList = combo.querySelector('[data-combo-list]');
+    var cEmpty = combo.querySelector('[data-combo-empty]');
+    var cForm = combo.closest('form');
+    var opts = Array.prototype.slice.call(cList.querySelectorAll('[role="option"]'));
+    var active = -1;
+
+    // Bỏ dấu tiếng Việt để tìm “dau goi” vẫn ra “Đau gối”
+    var norm = function (t) {
+      return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').trim();
+    };
+    // Nhận diện vùng đau → chuyên khoa (dùng chung với server: data/symptoms.js)
+    var guess = function (text) {
+      return window.BCSymptoms ? window.BCSymptoms.guessSpecialty(text) : '';
+    };
+    var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+    var visible = function () { return opts.filter(function (o) { return !o.hidden; }); };
+    var setActive = function (i) {
+      var v = visible();
+      opts.forEach(function (o) { o.classList.remove('is-active'); o.setAttribute('aria-selected', 'false'); });
+      active = i;
+      if (i >= 0 && v[i]) {
+        v[i].classList.add('is-active');
+        v[i].setAttribute('aria-selected', 'true');
+        cInput.setAttribute('aria-activedescendant', v[i].id);
+        v[i].scrollIntoView({ block: 'nearest' });
+      } else {
+        cInput.removeAttribute('aria-activedescendant');
+      }
+    };
+    var open = function () { cList.hidden = false; cInput.setAttribute('aria-expanded', 'true'); };
+    var close = function () { cList.hidden = true; cInput.setAttribute('aria-expanded', 'false'); setActive(-1); };
+    var filter = function () {
+      var q = norm(cInput.value);
+      var words = q.split(/\s+/).filter(Boolean);
+      var shown = 0;
+      opts.forEach(function (o) {
+        var label = o.getAttribute('data-label');
+        var n = norm(label);
+        var ok = !words.length || words.every(function (w) { return n.indexOf(w) !== -1; }) || (guess(cInput.value) === o.getAttribute('data-to'));
+        o.hidden = !ok;
+        if (ok) shown++;
+        o.querySelector('span').innerHTML = esc(label);
+      });
+      cEmpty.hidden = shown > 0;
+      setActive(-1);
+    };
+    var choose = function (o) {
+      window.location.href = '/chuyen-khoa/' + o.getAttribute('data-to');
+    };
+
+    cInput.addEventListener('focus', function () { filter(); open(); });
+    cInput.addEventListener('click', function () { filter(); open(); });
+    cInput.addEventListener('input', function () { filter(); open(); });
+    cInput.addEventListener('keydown', function (e) {
+      var v = visible();
+      if (e.key === 'ArrowDown') { e.preventDefault(); open(); setActive(Math.min(active + 1, v.length - 1)); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(Math.max(active - 1, -1)); }
+      else if (e.key === 'Escape') { close(); }
+      else if (e.key === 'Enter' && active >= 0 && v[active]) { e.preventDefault(); choose(v[active]); }
+    });
+    opts.forEach(function (o) {
+      o.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      o.addEventListener('click', function () { choose(o); });
+    });
+    document.addEventListener('click', function (e) { if (!combo.contains(e.target)) close(); });
+
+    // Gõ tự do rồi Enter / bấm mũi tên → sang trang đặt lịch, điền sẵn triệu chứng
+    cForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = cInput.value.trim();
+      if (!text) { cInput.focus(); open(); return; }
+      // Server tự nhận diện vùng đau từ triệu chứng và hiện đúng chuyên khoa
+      window.location.href = '/dat-lich?trieu_chung=' + encodeURIComponent(text) + '#thong-tin-dat-lich';
     });
   }
 
@@ -106,6 +179,17 @@
     var copyBtn = document.querySelector('[data-copy]');
     var againBtn = document.querySelector('[data-again]');
 
+    // Đổi chuyên khoa → đổi khối “bệnh thường gặp” bên dưới
+    var spec = form.querySelector('#specialty');
+    var regions = document.querySelectorAll('[data-region-item]');
+    if (spec && regions.length) {
+      spec.addEventListener('change', function () {
+        var opt = spec.options[spec.selectedIndex];
+        var slug = (opt && opt.getAttribute('data-slug')) || 'none';
+        regions.forEach(function (r) { r.hidden = r.getAttribute('data-region-item') !== slug; });
+      });
+    }
+
     // Không cho chọn ngày trong quá khứ
     var dateInput = form.querySelector('#date');
     if (dateInput) {
@@ -121,7 +205,10 @@
         return /^(\+?84|0)\d{9}$/.test(digits) || 'Số điện thoại chưa đúng (ví dụ 0909 123 456).';
       },
       specialty: function (v) { return !!v || 'Vui lòng chọn chuyên khoa.'; },
-      date: function (v) { return !!v || 'Vui lòng chọn ngày khám mong muốn.'; },
+      date: function (v) {
+        if (!v) return 'Vui lòng chọn ngày khám mong muốn.';
+        return new Date(v + 'T00:00:00').getDay() !== 0 || 'Phòng khám nghỉ chủ nhật, vui lòng chọn ngày khác.';
+      },
     };
 
     function validateField(input) {

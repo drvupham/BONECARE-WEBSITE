@@ -17,52 +17,49 @@ const clinic = {
   name: 'BONECARE',
   fullName: 'Phòng khám Chuyên khoa Cơ Xương Khớp BONECARE',
   slogan: 'Chẩn đoán đúng – Điều trị trúng – Hồi phục bền vững',
-  phone: '0909 123 456', // Hotline hiển thị
-  phoneRaw: '0909123456', // Hotline dùng cho nút gọi (viết liền, không dấu cách)
-  zalo: '0909123456', // Số Zalo nhận lịch hẹn (viết liền)
-  email: 'lienhe@bonecare.vn',
-  address: '123 Nguyễn Văn Cừ, Phường 2, Quận 5, TP. Hồ Chí Minh',
-  mapQuery: '123 Nguyễn Văn Cừ, Quận 5, TP. Hồ Chí Minh', // dùng cho bản đồ Google
+  phone: '0768 261 261', // Hotline hiển thị
+  phoneRaw: '0768261261', // Hotline dùng cho nút gọi (viết liền, không dấu cách)
+  zalo: '0768261261', // Số Zalo nhận lịch hẹn (viết liền)
+  email: '', // để trống = ẩn
+  address: '999A Tỉnh lộ 43, Phường Tam Bình, TP. Hồ Chí Minh',
+  mapQuery: '999A Tỉnh lộ 43, Tam Bình, Thủ Đức, TP. Hồ Chí Minh', // dùng cho bản đồ Google
   hours: [
-    { days: 'Thứ 2 – Thứ 6', time: '07:00 – 20:00' },
-    { days: 'Thứ 7', time: '07:00 – 17:00' },
-    { days: 'Chủ nhật', time: '07:00 – 12:00' },
+    { days: 'Thứ 2 – Thứ 6', time: '16:30 – 20:00' },
+    { days: 'Thứ 7', time: '07:30 – 11:30' },
+    { days: 'Chủ nhật', time: 'Nghỉ' },
   ],
   facebook: 'https://facebook.com/',
   youtube: 'https://youtube.com/',
   tiktok: 'https://tiktok.com/',
-  license: 'Giấy phép hoạt động số: 00000/HCM-GPHĐ (mẫu)',
+  license: '', // để trống = ẩn
+  years: '10+', // số năm kinh nghiệm
 };
 
 // Số liệu nổi bật (mẫu – sửa theo thực tế)
-const stats = [
-  { value: '15+', label: 'Năm kinh nghiệm điều trị cơ xương khớp' },
-  { value: '20.000+', label: 'Lượt bệnh nhân thăm khám' },
-  { value: '6', label: 'Chuyên khoa sâu theo từng vùng cơ thể' },
-  { value: '98%', label: 'Bệnh nhân hài lòng sau điều trị' },
-];
+// Để mảng rỗng [] thì khối số liệu bị ẩn. Chỉ ghi số thật.
+const stats = [];
 
 // Dịch vụ thế mạnh (khối “Areas of Expertise”)
 const services = [
   {
     icon: 'scan',
     title: 'Khám & chẩn đoán',
-    text: 'Bác sĩ chuyên khoa thăm khám trực tiếp, kết hợp X-quang, siêu âm khớp và đo mật độ xương ngay tại phòng khám.',
+    text: 'Bác sĩ chấn thương chỉnh hình thăm khám trực tiếp, kết hợp siêu âm cơ xương khớp ngay tại phòng khám.',
   },
   {
     icon: 'syringe',
     title: 'Điều trị không phẫu thuật',
-    text: 'Phác đồ nội khoa, tiêm nội khớp, tiêm PRP và sóng xung kích, ưu tiên giữ khớp tự nhiên của bạn.',
+    text: 'Phác đồ nội khoa, tiêm nội khớp, tiêm PRP, nắn chỉnh và bó bột; ưu tiên giữ khớp tự nhiên của bạn.',
   },
   {
     icon: 'bone',
     title: 'Tư vấn phẫu thuật',
-    text: 'Tư vấn chỉ định nội soi khớp, thay khớp và kết hợp xương; đồng hành trước và sau mổ.',
+    text: 'Tư vấn khi nào cần phẫu thuật (nội soi khớp, thay khớp, kết hợp xương) và theo dõi sau mổ.',
   },
   {
     icon: 'activity',
-    title: 'Phục hồi chức năng',
-    text: 'Chương trình tập riêng cho từng người cùng kỹ thuật viên vật lý trị liệu, giúp trở lại vận động sớm.',
+    title: 'Hướng dẫn tập phục hồi',
+    text: 'Bác sĩ hướng dẫn bài tập tại nhà phù hợp từng người và theo dõi tiến triển qua Zalo, giúp trở lại vận động sớm.',
   },
 ];
 
@@ -70,6 +67,7 @@ const services = [
 const specialties = [
   {
     slug: 'khop-hang',
+    art: '/img/chuyen-khoa/khop-hang.webp', // ảnh minh hoạ Gemini (thay icon trong vòng tròn)
     name: 'Khớp háng',
     icon: 'hip',
     image: photo('1486218119243-13883505764c'),
@@ -86,12 +84,13 @@ const specialties = [
     treatments: [
       'Thuốc giảm đau, chống viêm theo phác đồ',
       'Tiêm nội khớp dưới hướng dẫn siêu âm',
-      'Vật lý trị liệu, bài tập tăng sức mạnh cơ quanh khớp',
+      'Hướng dẫn bài tập tại nhà tăng sức mạnh cơ quanh khớp',
       'Tư vấn và chuẩn bị trước thay khớp háng khi cần',
     ],
   },
   {
     slug: 'khop-goi',
+    art: '/img/chuyen-khoa/khop-goi.webp',
     name: 'Khớp gối',
     icon: 'knee',
     image: photo('1538805060514-97d9cc17730c'),
@@ -114,6 +113,7 @@ const specialties = [
   },
   {
     slug: 'cot-song',
+    art: '/img/chuyen-khoa/cot-song.webp',
     name: 'Cột sống',
     icon: 'spine',
     image: photo('1544367567-0f2fcb009e0b'),
@@ -129,13 +129,14 @@ const specialties = [
     ],
     treatments: [
       'Điều trị nội khoa, giảm đau đa mô thức',
-      'Vật lý trị liệu, kéo giãn, điện xung',
+      'Hướng dẫn bài tập giãn cơ, tư thế đúng tại nhà',
       'Bài tập ổn định cột sống, chỉnh tư thế làm việc',
       'Phối hợp chuyên khoa khi có chỉ định phẫu thuật',
     ],
   },
   {
     slug: 'chan-thuong',
+    art: '/img/chuyen-khoa/chan-thuong.webp',
     name: 'Chấn thương – Gãy xương',
     icon: 'crutch',
     image: photo('1517649763962-0c623066013b'),
@@ -152,40 +153,67 @@ const specialties = [
     treatments: [
       'Nắn chỉnh, bó bột, nẹp cố định',
       'Thay băng, cắt chỉ, chăm sóc vết thương',
-      'Theo dõi liền xương bằng X-quang định kỳ',
+      'Hẹn tái khám theo dõi liền xương',
       'Phục hồi tầm vận động sau tháo bột',
     ],
   },
   {
+    slug: 'khop-vai',
+    art: '/img/chuyen-khoa/khop-vai.webp',
+    name: 'Khớp vai',
+    icon: 'shoulder',
+    image: photo('1541534741688-6078c6bfb5c5'),
+    short: 'Đau vai, viêm quanh khớp vai, rách chóp xoay, trật khớp vai.',
+    intro:
+      'Khớp vai có tầm vận động lớn nhất cơ thể nhưng cũng dễ tổn thương. Đau vai khiến việc giơ tay, mặc áo, chải tóc hay ngủ nghiêng trở nên khó khăn. Thăm khám kết hợp siêu âm giúp xác định đúng tổn thương gân, bao khớp để điều trị trúng đích.',
+    conditions: [
+      'Viêm quanh khớp vai, đông cứng khớp vai',
+      'Viêm gân, rách chóp xoay',
+      'Hội chứng chạm vai (bắt chẹn dưới mỏm cùng vai)',
+      'Viêm gân nhị đầu, viêm túi hoạt dịch dưới mỏm cùng vai',
+      'Trật khớp vai, trật khớp cùng đòn sau chấn thương',
+    ],
+    treatments: [
+      'Siêu âm khớp vai ngay trong buổi khám',
+      'Tiêm tại chỗ, tiêm nội khớp vai; tiêm PRP cho tổn thương gân',
+      'Nắn trật khớp vai, cố định bằng đai, nẹp',
+      'Hướng dẫn bài tập phục hồi tầm vận động tại nhà',
+      'Tư vấn chỉ định phẫu thuật nội soi khớp vai khi cần',
+    ],
+  },
+  {
     slug: 'ban-tay-ban-chan',
+    art: '/img/chuyen-khoa/ban-tay-ban-chan.webp',
     name: 'Bàn tay – Bàn chân',
     icon: 'foot',
     image: photo('1476480862126-209bfaa8edc8'),
-    short: 'Hội chứng ống cổ tay, ngón tay lò xo, viêm cân gan chân.',
+    short: 'Hội chứng ống cổ tay, ngón tay lò xo, viêm cân gan chân, bong gân cổ chân.',
     intro:
-      'Bàn tay và bàn chân có cấu trúc nhỏ, phức tạp, ảnh hưởng nhiều đến sinh hoạt hằng ngày. Thăm khám kỹ và siêu âm phần mềm giúp phát hiện sớm tổn thương gân, dây thần kinh.',
+      'Bàn tay và bàn chân có cấu trúc nhỏ, phức tạp, ảnh hưởng trực tiếp đến cầm nắm và đi lại hằng ngày. Thăm khám kỹ kết hợp siêu âm phần mềm giúp phát hiện sớm tổn thương gân, dây thần kinh và dây chằng để điều trị kịp thời.',
     conditions: [
-      'Hội chứng ống cổ tay',
+      'Hội chứng ống cổ tay (tê bì ngón tay)',
       'Ngón tay lò xo (ngón tay cò súng)',
-      'Viêm gân De Quervain',
+      'Viêm gân De Quervain (đau cổ tay phía ngón cái)',
       'Viêm cân gan chân, gai gót',
-      'Bong gân cổ chân, lệch ngón cái (hallux valgus)',
+      'Bong gân cổ chân, lệch ngón chân cái (hallux valgus)',
     ],
     treatments: [
-      'Tiêm corticoid tại chỗ dưới hướng dẫn siêu âm',
+      'Siêu âm gân, thần kinh ngay trong buổi khám',
+      'Tiêm tại chỗ dưới hướng dẫn siêu âm',
       'Nẹp chỉnh hình, lót giày chỉnh hình',
-      'Sóng xung kích điều trị viêm cân gan chân',
+      'Bài tập và vật lý trị liệu cho cổ tay, cổ chân',
       'Tư vấn tiểu phẫu khi điều trị bảo tồn không hiệu quả',
     ],
   },
   {
     slug: 'y-hoc-the-thao',
+    art: '/img/chuyen-khoa/y-hoc-the-thao.webp',
     name: 'Y học thể thao',
     icon: 'sport',
     image: photo('1552674605-db6ffd4facb5'),
     short: 'Chấn thương khi chơi bóng đá, chạy bộ, gym, cầu lông.',
     intro:
-      'Người chơi thể thao cần được điều trị với mục tiêu rõ ràng: trở lại sân tập an toàn và hạn chế tái chấn thương. Bác sĩ và kỹ thuật viên xây dựng lộ trình quay lại thể thao theo từng giai đoạn.',
+      'Người chơi thể thao cần được điều trị với mục tiêu rõ ràng: trở lại sân tập an toàn và hạn chế tái chấn thương. Bác sĩ xây dựng lộ trình quay lại thể thao theo từng giai đoạn.',
     conditions: [
       'Chấn thương dây chằng, sụn chêm khớp gối',
       'Viêm gân Achilles, viêm gân bánh chè',
@@ -195,9 +223,33 @@ const specialties = [
     ],
     treatments: [
       'Đánh giá vận động và nguy cơ tái chấn thương',
-      'Tiêm PRP, sóng xung kích cho tổn thương gân',
+      'Tiêm PRP cho tổn thương gân',
       'Bài tập phục hồi chuyên biệt theo môn thể thao',
       'Lộ trình quay lại thi đấu có kiểm soát',
+    ],
+  },
+  {
+    slug: 'phuc-hoi-chuc-nang',
+    art: '/img/chuyen-khoa/phuc-hoi-chuc-nang.webp',
+    name: 'Phục hồi chức năng',
+    icon: 'rehab',
+    image: photo('1571019613454-1cb2f99b2d8b'),
+    short: 'Tập phục hồi sau chấn thương, sau mổ, đau mạn tính và thoái hóa khớp.',
+    intro:
+      'Phục hồi chức năng giúp lấy lại tầm vận động, sức mạnh cơ và khả năng sinh hoạt sau chấn thương hay phẫu thuật. Mỗi người có chương trình tập riêng theo mục tiêu, được theo dõi tiến triển qua từng buổi.',
+    conditions: [
+      'Cứng khớp, yếu cơ sau bó bột, sau gãy xương',
+      'Phục hồi sau mổ dây chằng, thay khớp, nội soi khớp',
+      'Đau cổ vai gáy, đau lưng mạn tính',
+      'Thoái hóa khớp gối, khớp háng cần tập duy trì',
+      'Mất thăng bằng, nguy cơ té ngã ở người lớn tuổi',
+    ],
+    treatments: [
+      'Đánh giá tầm vận động, sức cơ, dáng đi',
+      'Bài tập trị liệu cá nhân hóa cùng kỹ thuật viên',
+      'Vật lý trị liệu: điện xung, siêu âm trị liệu, nhiệt trị liệu',
+      'Sóng xung kích cho tổn thương gân mạn tính',
+      'Hướng dẫn bài tập tại nhà, theo dõi qua Zalo',
     ],
   },
 ];
@@ -205,46 +257,14 @@ const specialties = [
 // Đội ngũ bác sĩ (mẫu)
 const doctors = [
   {
-    slug: 'bs-tran-minh-khoa',
-    name: 'BS.CKII Trần Minh Khoa',
-    role: 'Giám đốc chuyên môn',
+    slug: 'ths-bs-pham-thanh-vu',
+    name: 'ThS.BS Phạm Thanh Vủ',
+    role: 'Bác sĩ phụ trách chuyên môn',
     field: 'Chấn thương chỉnh hình',
-    years: 18,
-    image: photo('1622253692010-333f2da6031d', 700),
-    bio: 'Hơn 18 năm điều trị bệnh lý khớp gối, khớp háng và chấn thương thể thao. Trực tiếp xây dựng các phác đồ điều trị bảo tồn tại BONECARE.',
-    education: [
-      'Bác sĩ Chuyên khoa II Chấn thương chỉnh hình',
-      'Tu nghiệp nội soi khớp tại Singapore',
-      'Hội viên Hội Chấn thương Chỉnh hình TP.HCM',
-    ],
-  },
-  {
-    slug: 'ths-bs-nguyen-thu-ha',
-    name: 'ThS.BS Nguyễn Thu Hà',
-    role: 'Bác sĩ điều trị',
-    field: 'Cơ xương khớp – Loãng xương',
-    years: 12,
-    image: photo('1559839734-2b71ea197ec2', 700),
-    bio: 'Chuyên điều trị loãng xương, gout và các bệnh khớp viêm. Có thế mạnh về siêu âm khớp và tiêm nội khớp dưới hướng dẫn siêu âm.',
-    education: [
-      'Thạc sĩ Y học chuyên ngành Nội Cơ xương khớp',
-      'Chứng chỉ siêu âm cơ xương khớp',
-      'Chứng chỉ đo mật độ xương DEXA',
-    ],
-  },
-  {
-    slug: 'bs-le-quang-huy',
-    name: 'BS.CKI Lê Quang Huy',
-    role: 'Bác sĩ điều trị',
-    field: 'Phục hồi chức năng – Y học thể thao',
-    years: 9,
-    image: photo('1612349317150-e413f6a5b16d', 700),
-    bio: 'Phụ trách chương trình phục hồi sau chấn thương và sau phẫu thuật, đồng hành cùng nhiều vận động viên phong trào trở lại thi đấu.',
-    education: [
-      'Bác sĩ Chuyên khoa I Phục hồi chức năng',
-      'Chứng chỉ Y học thể thao',
-      'Chứng chỉ trị liệu bằng sóng xung kích',
-    ],
+    years: '10+',
+    image: '/img/bac-si-pham-thanh-vu.jpg', // để trống thì hiện khung logo
+    bio: 'Hơn 10 năm làm việc trong lĩnh vực chấn thương chỉnh hình, cơ xương khớp. Trực tiếp thăm khám, điều trị và theo dõi bệnh nhân tại BONECARE.',
+    education: ['Chuyên ngành Chấn thương chỉnh hình'],
   },
 ];
 
@@ -257,37 +277,22 @@ const process = [
 ];
 
 // Cảm nhận bệnh nhân (mẫu)
-const testimonials = [
-  {
-    name: 'Cô Lan, 64 tuổi',
-    place: 'Quận 10',
-    text: 'Đau gối mấy năm, đi nhiều nơi không đỡ. Bác sĩ ở đây giải thích kỹ, tập theo hướng dẫn được 2 tháng là đi chợ lại bình thường.',
-  },
-  {
-    name: 'Anh Tuấn, 32 tuổi',
-    place: 'Thủ Đức',
-    text: 'Bị đứt dây chằng khi đá bóng. Được tư vấn rõ khi nào cần mổ, khi nào không. Lộ trình tập phục hồi rất bài bản.',
-  },
-  {
-    name: 'Chị Mai, 41 tuổi',
-    place: 'Quận 7',
-    text: 'Đau cổ vai gáy vì ngồi máy tính. Đặt lịch qua Zalo nhanh, đến là khám ngay, không phải chờ lâu.',
-  },
-];
+// Chỉ đăng cảm nhận thật, đã được bệnh nhân đồng ý. Mảng rỗng = ẩn.
+const testimonials = [];
 
 // Câu hỏi thường gặp
 const faqs = [
   {
     q: 'Tôi có cần đặt lịch trước khi đến khám không?',
-    a: 'Nên đặt trước để được xếp giờ, hạn chế chờ đợi. Phòng khám vẫn nhận bệnh nhân đến trực tiếp trong giờ làm việc.',
+    a: 'Nên đặt trước để được xếp giờ, hạn chế chờ đợi. Phòng khám làm việc chiều tối thứ 2 – thứ 6 (16:30 – 20:00) và sáng thứ 7 (7:30 – 11:30), nghỉ chủ nhật.',
   },
   {
-    q: 'Phòng khám có chụp X-quang, siêu âm tại chỗ không?',
-    a: 'Có. BONECARE có X-quang kỹ thuật số, siêu âm cơ xương khớp và máy đo mật độ xương, có kết quả ngay trong buổi khám.',
+    q: 'Phòng khám có siêu âm tại chỗ không?',
+    a: 'Có. BONECARE có máy siêu âm cơ xương khớp, bác sĩ siêu âm và đọc kết quả ngay trong buổi khám. Nếu cần chụp X-quang hoặc MRI, bác sĩ sẽ hướng dẫn nơi chụp phù hợp.',
   },
   {
     q: 'Chi phí một lần khám khoảng bao nhiêu?',
-    a: 'Phí khám chuyên khoa từ 200.000đ. Bác sĩ luôn báo trước chi phí xét nghiệm, chẩn đoán hình ảnh và điều trị để bạn chủ động lựa chọn. Xem chi tiết ở trang Bảng giá.',
+    a: 'Vui lòng gọi hotline hoặc nhắn Zalo để được báo phí khám. Bác sĩ luôn báo trước chi phí siêu âm, thủ thuật và điều trị để bạn chủ động lựa chọn. Xem chi tiết ở trang Bảng giá.',
   },
   {
     q: 'Tôi cần mang theo gì khi đi khám?',
@@ -304,37 +309,32 @@ const pricing = [
   {
     group: 'Khám bệnh',
     items: [
-      { name: 'Khám chuyên khoa cơ xương khớp', price: '200.000đ' },
-      { name: 'Khám với Bác sĩ Chuyên khoa II', price: '300.000đ' },
-      { name: 'Tái khám (trong vòng 14 ngày)', price: '100.000đ' },
+      { name: 'Khám chuyên khoa chấn thương chỉnh hình, cơ xương khớp', price: 'Liên hệ' },
+      { name: 'Tái khám', price: 'Liên hệ' },
     ],
   },
   {
-    group: 'Chẩn đoán hình ảnh & xét nghiệm',
-    items: [
-      { name: 'X-quang kỹ thuật số (1 tư thế)', price: '150.000đ' },
-      { name: 'Siêu âm cơ xương khớp (1 vị trí)', price: '250.000đ' },
-      { name: 'Đo mật độ xương DEXA (cột sống + cổ xương đùi)', price: '350.000đ' },
-      { name: 'Xét nghiệm acid uric máu', price: '80.000đ' },
-      { name: 'Bộ xét nghiệm viêm khớp (CRP, RF, Anti-CCP)', price: '650.000đ' },
-    ],
+    group: 'Chẩn đoán',
+    items: [{ name: 'Siêu âm cơ xương khớp', price: 'Liên hệ' }],
   },
   {
     group: 'Thủ thuật & điều trị',
     items: [
-      { name: 'Tiêm nội khớp dưới hướng dẫn siêu âm', price: 'từ 500.000đ' },
-      { name: 'Tiêm huyết tương giàu tiểu cầu (PRP)', price: 'từ 3.500.000đ/lần' },
-      { name: 'Tiêm acid hyaluronic khớp gối', price: 'từ 1.800.000đ/lần' },
-      { name: 'Nắn chỉnh, bó bột cẳng tay', price: 'từ 600.000đ' },
-      { name: 'Hút dịch khớp gối', price: '400.000đ' },
+      { name: 'Tiêm nội khớp, tiêm tại chỗ', price: 'Liên hệ' },
+      { name: 'Tiêm huyết tương giàu tiểu cầu (PRP)', price: 'Liên hệ' },
+      { name: 'Tiêm dịch khớp nhân tạo (acid hyaluronic)', price: 'Liên hệ' },
+      { name: 'Điều trị loãng xương', price: 'Liên hệ' },
+      { name: 'Điều trị hội chứng ống cổ tay, ngón tay lò xo', price: 'Liên hệ' },
+      { name: 'Nắn chỉnh, bó bột, nẹp cố định', price: 'Liên hệ' },
+      { name: 'Hút dịch khớp', price: 'Liên hệ' },
+      { name: 'Thay băng, chăm sóc vết thương', price: 'Liên hệ' },
     ],
   },
   {
-    group: 'Phục hồi chức năng',
+    group: 'Tư vấn',
     items: [
-      { name: 'Buổi vật lý trị liệu (45 phút)', price: '250.000đ' },
-      { name: 'Sóng xung kích (1 vị trí)', price: '400.000đ/buổi' },
-      { name: 'Gói 10 buổi phục hồi sau chấn thương', price: '2.200.000đ' },
+      { name: 'Hướng dẫn bài tập phục hồi tại nhà', price: 'Liên hệ' },
+      { name: 'Tư vấn chỉ định phẫu thuật', price: 'Liên hệ' },
     ],
   },
 ];
@@ -436,7 +436,7 @@ const posts = [
 
 // Ảnh dùng chung
 const images = {
-  hero: photo('1666214280557-f1b5022eb634', 2000),
+  hero: '/img/hero-bac-si.jpg', // ảnh bìa đầu trang chủ + ảnh chia sẻ mạng xã hội
   about: photo('1519494026892-80bbd2d6fd0d', 1400),
   room: photo('1551076805-e1869033e561', 1400),
   care: photo('1584820927498-cfe5211fd8bf', 1400),
@@ -450,8 +450,10 @@ const concerns = [
   { label: 'Đau lưng, đau cổ vai gáy', to: 'cot-song' },
   { label: 'Đau háng, khó đi lại', to: 'khop-hang' },
   { label: 'Chấn thương, nghi gãy xương', to: 'chan-thuong' },
-  { label: 'Tê tay, đau gót chân', to: 'ban-tay-ban-chan' },
+  { label: 'Đau vai, khó giơ tay', to: 'khop-vai' },
+  { label: 'Tê tay, đau cổ tay, đau gót chân', to: 'ban-tay-ban-chan' },
   { label: 'Chấn thương khi chơi thể thao', to: 'y-hoc-the-thao' },
+  { label: 'Cần tập phục hồi sau chấn thương, sau mổ', to: 'phuc-hoi-chuc-nang' },
 ];
 
 module.exports = {

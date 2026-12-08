@@ -31,11 +31,10 @@
     name: site.clinic.fullName,
     url: SITE_URL,
     telephone: site.clinic.phoneRaw,
-    email: site.clinic.email,
     image: site.images.hero,
     medicalSpecialty: 'Orthopedic',
     address: { '@type': 'PostalAddress', streetAddress: site.clinic.address, addressCountry: 'VN' },
-    openingHours: ['Mo-Fr 07:00-20:00', 'Sa 07:00-17:00', 'Su 07:00-12:00']
+    openingHours: ['Mo-Fr 16:30-20:00', 'Sa 07:30-11:30']
   }).replace(/</g, '\\u003c') %>
   </script>
 </head>

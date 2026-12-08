@@ -7,6 +7,7 @@ const express = require('express');
 const compression = require('compression');
 const site = require('./data/site');
 const { icon } = require('./data/icons');
+const { guessSpecialty } = require('./data/symptoms');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,6 +44,11 @@ const formatDate = (iso) => {
 };
 app.locals.site = site;
 app.locals.icon = icon;
+// Vòng tròn chuyên khoa: dùng ảnh minh hoạ nếu có (s.art), nếu chưa có thì dùng icon nét mảnh
+app.locals.specArt = (s, size = 46) =>
+  s.art
+    ? `<img class="spec-art" src="${s.art}" alt="" width="${size * 2}" height="${size * 2}" loading="lazy" decoding="async">`
+    : icon(s.icon, { size });
 app.locals.formatDate = formatDate;
 app.locals.SITE_URL = SITE_URL;
 app.locals.year = new Date().getFullYear();
@@ -59,7 +65,7 @@ app.get('/', (req, res) =>
     meta: {
       title: `${site.clinic.fullName} | Khám & điều trị xương khớp`,
       description:
-        'BONECARE – phòng khám chuyên khoa cơ xương khớp: khớp gối, khớp háng, cột sống, chấn thương, y học thể thao. Bác sĩ chuyên khoa, X-quang, siêu âm, đo mật độ xương tại chỗ. Đặt lịch qua Zalo.',
+        'BONECARE – phòng khám chuyên khoa cơ xương khớp: khớp gối, khớp háng, cột sống, chấn thương, y học thể thao. Bác sĩ chấn thương chỉnh hình khám trực tiếp, siêu âm khớp tại chỗ. Đặt lịch qua Zalo.',
     },
   })
 );
@@ -87,7 +93,7 @@ app.get('/chuyen-khoa/:slug', (req, res, next) => {
 
 app.get('/bac-si', (req, res) =>
   res.render('pages/doctors', {
-    meta: { title: 'Đội ngũ bác sĩ | BONECARE', description: 'Đội ngũ bác sĩ chuyên khoa chấn thương chỉnh hình, cơ xương khớp và phục hồi chức năng giàu kinh nghiệm tại BONECARE.' },
+    meta: { title: 'Bác sĩ | BONECARE', description: 'ThS.BS Phạm Thanh Vủ, hơn 10 năm trong lĩnh vực chấn thương chỉnh hình, cơ xương khớp, trực tiếp khám tại BONECARE.' },
   })
 );
 
@@ -120,12 +126,19 @@ app.get('/kien-thuc/:slug', (req, res, next) => {
   });
 });
 
-app.get('/dat-lich', (req, res) =>
+app.get('/js/symptoms.js', (req, res) => res.type('application/javascript').sendFile(path.join(__dirname, 'data/symptoms.js')));
+
+app.get('/dat-lich', (req, res) => {
+  const symptom = String(req.query.trieu_chung || '').slice(0, 500);
+  // Ưu tiên chuyên khoa đoán từ triệu chứng; nếu không đoán được mới dùng tham số chuyen_khoa
+  const preselect = guessSpecialty(symptom) || String(req.query.chuyen_khoa || '');
   res.render('pages/booking', {
-    preselect: req.query.chuyen_khoa || '',
+    preselect,
+    symptom,
+    match: site.specialties.find((s) => s.slug === preselect) || null,
     meta: { title: 'Đặt lịch khám | BONECARE', description: 'Đặt lịch khám cơ xương khớp tại BONECARE nhanh qua Zalo hoặc hotline. Xác nhận lịch trong 15 phút giờ hành chính.' },
-  })
-);
+  });
+});
 
 app.get('/lien-he', (req, res) =>
   res.render('pages/contact', {

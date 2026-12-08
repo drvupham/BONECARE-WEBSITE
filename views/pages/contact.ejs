@@ -8,7 +8,7 @@
     <div class="values" style="margin-top:56px">
       <a class="value reveal" href="tel:<%= site.clinic.phoneRaw %>" style="text-decoration:none"><%- icon('phone', { size: 32, stroke: 1.5 }) %><h3>Hotline</h3><p><%= site.clinic.phone %></p></a>
       <a class="value reveal" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener" style="text-decoration:none"><%- icon('message', { size: 32, stroke: 1.5 }) %><h3>Zalo</h3><p>Nhắn tin tư vấn & đặt lịch</p></a>
-      <a class="value reveal" href="mailto:<%= site.clinic.email %>" style="text-decoration:none"><%- icon('mail', { size: 32, stroke: 1.5 }) %><h3>Email</h3><p><%= site.clinic.email %></p></a>
+      <% if (site.clinic.email) { %><a class="value reveal" href="mailto:<%= site.clinic.email %>" style="text-decoration:none"><%- icon('mail', { size: 32, stroke: 1.5 }) %><h3>Email</h3><p><%= site.clinic.email %></p></a><% } %>
     </div>
   </div>
 </section>

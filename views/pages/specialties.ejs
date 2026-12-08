@@ -7,7 +7,7 @@
     <div class="spec-list">
       <% site.specialties.forEach(s => { %>
         <a class="spec-row reveal" href="/chuyen-khoa/<%= s.slug %>">
-          <div class="spec-row__img"><img src="<%= s.image.replace('w=1200', 'w=500') %>" alt="" loading="lazy"><span><%- icon(s.icon, { size: 64 }) %></span></div>
+          <div class="spec-row__img"><img src="<%= s.image.replace('w=1200', 'w=500') %>" alt="" loading="lazy"><span><span class="spec-card__icon<%= s.art ? ' has-art' : '' %>"><%- specArt(s, 46) %></span></span></div>
           <div class="spec-row__body">
             <h2><%= s.name %></h2>
             <p><%= s.short %></p>

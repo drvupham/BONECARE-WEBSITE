@@ -6,14 +6,14 @@
   <div class="container split">
     <div class="split__media reveal">
       <img src="<%= site.images.care %>" alt="Bác sĩ BONECARE thăm khám cho bệnh nhân" loading="lazy" width="1400" height="1190">
-      <div class="split__float"><strong>15+</strong><span>năm đồng hành cùng người bệnh cơ xương khớp</span></div>
+      <div class="split__float"><strong><%= site.clinic.years %></strong><span>năm trong lĩnh vực chấn thương chỉnh hình, cơ xương khớp</span></div>
     </div>
     <div class="reveal">
       <p class="eyebrow">Câu chuyện của chúng tôi</p>
       <h2 class="section-title">Một phòng khám chỉ làm một việc: chăm sóc cơ xương khớp</h2>
-      <p>BONECARE được thành lập bởi các bác sĩ chấn thương chỉnh hình với mong muốn người bệnh xương khớp được khám đúng chuyên khoa ngay từ đầu, không phải đi nhiều nơi, không phải chờ đợi cả ngày ở bệnh viện.</p>
+      <p>BONECARE được thành lập bởi bác sĩ chấn thương chỉnh hình với mong muốn người bệnh xương khớp được khám đúng chuyên khoa ngay từ đầu, không phải đi nhiều nơi, không phải chờ đợi cả ngày ở bệnh viện.</p>
       <p>Chúng tôi tập trung vào một chuyên khoa duy nhất để làm thật sâu: từ chẩn đoán hình ảnh, điều trị không phẫu thuật, tư vấn phẫu thuật cho đến phục hồi chức năng, tất cả tại một nơi.</p>
-      <a class="btn btn--navy" href="/bac-si">Gặp đội ngũ bác sĩ <%- icon('arrow', { size: 18 }) %></a>
+      <a class="btn btn--navy" href="/bac-si">Gặp bác sĩ <%- icon('arrow', { size: 18 }) %></a>
     </div>
   </div>
 </section>
@@ -31,20 +31,22 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head"><div><h2 class="section-title">Không gian & trang thiết bị</h2><p class="section-sub">X-quang kỹ thuật số, siêu âm cơ xương khớp, máy đo mật độ xương DEXA, khu vật lý trị liệu riêng.</p></div></div>
+    <div class="section-head"><div><h2 class="section-title">Không gian & trang thiết bị</h2><p class="section-sub">Phòng khám có máy siêu âm cơ xương khớp và phòng thủ thuật cho tiêm khớp, nắn chỉnh, bó bột.</p></div></div>
     <div class="gallery reveal">
       <img src="<%= site.images.about %>" alt="Quầy tiếp đón của phòng khám" loading="lazy">
       <img src="<%= site.images.room.replace('w=1400','w=700') %>" alt="Phòng khám và thủ thuật" loading="lazy">
       <img src="<%= site.images.consult.replace('w=1400','w=700') %>" alt="Bác sĩ tư vấn cho bệnh nhân" loading="lazy">
-      <img src="<%= site.images.rehab.replace('w=1400','w=900') %>" alt="Khu tập phục hồi chức năng" loading="lazy">
+      <img src="<%= site.images.rehab.replace('w=1400','w=900') %>" alt="Hướng dẫn bài tập phục hồi" loading="lazy">
     </div>
   </div>
 </section>
 
+<% if (site.stats.length) { %>
 <section class="section section--navy" aria-label="Con số nổi bật">
   <div class="container"><div class="stats">
     <% site.stats.forEach(s => { %><div class="stat reveal"><p class="stat__value" data-count="<%= s.value %>"><%= s.value %></p><p class="stat__label"><%= s.label %></p></div><% }) %>
   </div></div>
 </section>
+<% } %>
 
 <%- include('../partials/footer') %>

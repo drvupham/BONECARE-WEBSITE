@@ -2,11 +2,17 @@
 <%- include('../partials/header') %>
 <%- include('../partials/page-hero', { image: site.images.about, title: 'khám', accent: 'Đặt lịch', crumbs: [{ label: 'Đặt lịch khám' }], lead: 'Điền thông tin, hệ thống soạn sẵn tin nhắn để bạn gửi Zalo cho phòng khám chỉ với một lần dán.' }) %>
 
-<section class="section">
+<section class="section" id="thong-tin-dat-lich">
   <div class="container booking">
     <div class="form-card">
       <form data-booking data-zalo="<%= site.clinic.zalo %>" novalidate>
         <h2>Thông tin đặt lịch</h2>
+        <% if (symptom) { %>
+          <div class="symptom-note">
+            <%- icon('message', { size: 18 }) %>
+            <span>Bạn mô tả: <strong>“<%= symptom %>”</strong><% if (match) { %>. Gợi ý chuyên khoa: <strong><%= match.name %></strong> (bạn có thể đổi bên dưới)<% } %>.</span>
+          </div>
+        <% } %>
         <p class="form-note" style="margin:0 0 24px">Các mục có dấu <span class="req" style="color:var(--danger)">*</span> là bắt buộc.</p>
         <div class="form-grid">
           <div class="field">
@@ -28,7 +34,7 @@
             <label for="specialty">Chuyên khoa <span class="req">*</span></label>
             <select id="specialty" name="specialty" required aria-describedby="specialty-err">
               <option value="">Chọn chuyên khoa</option>
-              <% site.specialties.forEach(s => { %><option value="<%= s.name %>"<%= preselect === s.slug ? ' selected' : '' %>><%= s.name %></option><% }) %>
+              <% site.specialties.forEach(s => { %><option value="<%= s.name %>" data-slug="<%= s.slug %>"<%= preselect === s.slug ? ' selected' : '' %>><%= s.name %></option><% }) %>
               <option value="Chưa rõ, cần bác sĩ tư vấn">Chưa rõ, cần bác sĩ tư vấn</option>
             </select>
             <span class="error" id="specialty-err" role="alert"></span>
@@ -36,20 +42,20 @@
           <div class="field">
             <label for="date">Ngày khám mong muốn <span class="req">*</span></label>
             <input id="date" name="date" type="date" required aria-describedby="date-err">
+            <span class="hint">Phòng khám nghỉ chủ nhật.</span>
             <span class="error" id="date-err" role="alert"></span>
           </div>
           <div class="field">
             <label for="time">Buổi</label>
             <select id="time" name="time">
               <option value="">Bất kỳ</option>
-              <option>Sáng (7:00 – 11:30)</option>
-              <option>Chiều (13:30 – 17:00)</option>
-              <option>Tối (17:00 – 20:00)</option>
+              <option>Chiều tối T2 – T6 (16:30 – 20:00)</option>
+              <option>Sáng thứ 7 (7:30 – 11:30)</option>
             </select>
           </div>
           <div class="field field--full">
             <label for="note">Mô tả triệu chứng</label>
-            <textarea id="note" name="note" maxlength="500" placeholder="Ví dụ: đau gối phải 3 tháng, đau nhiều khi lên cầu thang"></textarea>
+            <textarea id="note" name="note" maxlength="500" placeholder="Ví dụ: đau gối phải 3 tháng, đau nhiều khi lên cầu thang"><%= symptom %></textarea>
           </div>
         </div>
         <div class="form-actions">
@@ -101,5 +107,52 @@
     </aside>
   </div>
 </section>
+
+<% if (symptom || match) { %>
+<section class="section section--soft" aria-labelledby="region-title" data-region>
+  <div class="container">
+    <% site.specialties.forEach(s => { %>
+      <div class="region" data-region-item="<%= s.slug %>"<%= (match && match.slug === s.slug) ? '' : ' hidden' %>>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Chuyên khoa <%= s.name %></p>
+            <h2 class="section-title"<%= (match && match.slug === s.slug) ? ' id=region-title' : '' %>>Bệnh thường gặp ở vùng <%= s.name.toLowerCase() %></h2>
+            <p class="section-sub"><%= s.intro %></p>
+          </div>
+          <a class="btn-tag" href="/chuyen-khoa/<%= s.slug %>">Xem chi tiết chuyên khoa <%- icon('arrow', { size: 16 }) %></a>
+        </div>
+        <div class="region__grid">
+          <div class="region__media"><img src="<%= s.image.replace('w=1200', 'w=800') %>" alt="" loading="lazy"><span class="spec-card__icon<%= s.art ? ' has-art' : '' %>"><%- specArt(s, 46) %></span></div>
+          <div>
+            <h3 class="region__h">Bệnh lý thường gặp</h3>
+            <ul class="region__list">
+              <% s.conditions.forEach(c => { %><li><%- icon('checkCircle', { size: 20 }) %><%= c %></li><% }) %>
+            </ul>
+            <h3 class="region__h">Phương pháp điều trị tại BONECARE</h3>
+            <ul class="checklist" style="margin-top:10px">
+              <% s.treatments.forEach(t => { %><li><%- icon('check', { size: 18 }) %><%= t %></li><% }) %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+    <div class="region" data-region-item="none"<%= match ? ' hidden' : '' %>>
+      <div class="section-head"><div>
+        <h2 class="section-title"<%= match ? '' : ' id=region-title' %>>Vùng bạn đang đau thuộc chuyên khoa nào?</h2>
+        <p class="section-sub">Chọn vùng gần nhất để xem các bệnh thường gặp, hoặc cứ đặt lịch, bác sĩ sẽ thăm khám và tư vấn.</p>
+      </div></div>
+      <div class="spec-grid">
+        <% site.specialties.forEach(s => { %>
+          <a class="spec-card" href="/chuyen-khoa/<%= s.slug %>">
+            <img src="<%= s.image.replace('w=1200', 'w=800') %>" alt="" loading="lazy">
+            <span class="spec-card__icon<%= s.art ? ' has-art' : '' %>"><%- specArt(s, 46) %></span>
+            <span class="spec-card__name"><%= s.name %></span>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
 
 <%- include('../partials/footer') %>
