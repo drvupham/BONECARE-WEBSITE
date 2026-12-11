@@ -182,6 +182,8 @@ button { font: inherit; cursor: pointer; }
     rgba(20, 34, 53, .05) 100%);
 }
 .hero > .container, .hero__badge { position: relative; z-index: 2; }
+/* nội dung (có danh sách gợi ý triệu chứng) nằm trên huy hiệu bác sĩ */
+.hero > .container { z-index: 3; }
 .hero__badge { position: absolute; }
 .hero__inner { position: relative; max-width: 720px; }
 .hero__title { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.6rem, 6vw, 4.15rem); line-height: 1.02; color: #fff; margin-bottom: 28px; letter-spacing: .005em; }
