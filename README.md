@@ -54,7 +54,7 @@ Mọi chữ, số điện thoại, Zalo, địa chỉ, bác sĩ, giá, bài vi�
 | Biến | Ý nghĩa |
 |---|---|
 | `PORT` | Cổng chạy (Hostinger tự cấp) |
-| `SITE_URL` | Tên miền chính thức, ví dụ `https://bonecare.vn` (dùng cho canonical, sitemap) |
+| `SITE_URL` | Tên miền chính thức, ví dụ `https://phongkhamcoxuongkhopbonecare.com` (dùng cho canonical, sitemap) |
 | `NODE_ENV` | Đặt `production` khi chạy thật để bật cache file tĩnh |
 
 Hướng dẫn đưa lên GitHub và Hostinger: xem [DEPLOY.md](DEPLOY.md).

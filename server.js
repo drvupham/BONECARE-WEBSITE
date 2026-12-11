@@ -12,7 +12,7 @@ const { guessSpecialty } = require('./data/symptoms');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const SITE_URL = (process.env.SITE_URL || 'https://bonecare.vn').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://phongkhamcoxuongkhopbonecare.com').replace(/\/$/, '');
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 app.set('view engine', 'ejs');
