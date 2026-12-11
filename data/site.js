@@ -28,9 +28,9 @@ const clinic = {
     { days: 'Thứ 7', time: '07:30 – 11:30' },
     { days: 'Chủ nhật', time: 'Nghỉ' },
   ],
-  facebook: 'https://facebook.com/',
-  youtube: 'https://youtube.com/',
-  tiktok: 'https://tiktok.com/',
+  facebook: '', // dán link trang Facebook của phòng khám; để trống = ẩn
+  youtube: '', // để trống = ẩn
+  tiktok: '', // để trống = ẩn
   license: '', // để trống = ẩn
   years: '10+', // số năm kinh nghiệm
 };

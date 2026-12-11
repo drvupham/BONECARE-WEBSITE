@@ -19,11 +19,14 @@
     <div class="footer__brand">
       <a class="logo" href="/" aria-label="BONECARE – Trang chủ"><%- include('logo') %></a>
       <p><%= site.clinic.fullName %>. <%= site.clinic.slogan %>.</p>
+      <% const socials = [['facebook','Facebook'],['youtube','YouTube'],['tiktok','TikTok']].filter(([k]) => site.clinic[k]); %>
+      <% if (socials.length) { %>
       <ul class="footer__social" aria-label="Mạng xã hội">
-        <li><a href="<%= site.clinic.facebook %>" aria-label="Facebook BONECARE" rel="noopener" target="_blank"><%- icon('facebook', { size: 20 }) %></a></li>
-        <li><a href="<%= site.clinic.youtube %>" aria-label="YouTube BONECARE" rel="noopener" target="_blank"><%- icon('youtube', { size: 20 }) %></a></li>
-        <li><a href="<%= site.clinic.tiktok %>" aria-label="TikTok BONECARE" rel="noopener" target="_blank"><%- icon('tiktok', { size: 20 }) %></a></li>
+        <% socials.forEach(([k, label]) => { %>
+        <li><a href="<%= site.clinic[k] %>" aria-label="<%= label %> BONECARE" rel="noopener" target="_blank"><%- icon(k, { size: 20 }) %></a></li>
+        <% }) %>
       </ul>
+      <% } %>
     </div>
     <div>
       <h2 class="footer__title">Chuyên khoa</h2>
