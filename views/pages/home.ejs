@@ -27,7 +27,7 @@
   </div>
 
   <div class="hero__badge">
-    <div class="hero__badge-seal" aria-hidden="true"><%= site.clinic.years %><small>NĂM</small></div>
+    <div class="hero__badge-seal" aria-hidden="true"><b><%= site.clinic.years %></b><small>NĂM</small></div>
     <div>
       <strong><%= site.doctors[0].name %></strong>
       <span>Chấn thương chỉnh hình trực tiếp khám</span>
@@ -56,8 +56,10 @@
     <div class="expertise">
       <% site.services.forEach((s, i) => { %>
         <article class="reveal" style="transition-delay: <%= i * 80 %>ms">
-          <div class="expertise__icon"><%- icon(s.icon, { size: 36, stroke: 1.5 }) %></div>
-          <h3><%= s.title %></h3>
+          <div class="expertise__head">
+            <%- serviceArt(s) %>
+            <h3><%= s.title %></h3>
+          </div>
           <p><%= s.text %></p>
           <a class="link-arrow" href="/bang-gia">Xem chi tiết <span class="visually-hidden"><%= s.title %></span> <%- icon('arrow', { size: 16 }) %></a>
         </article>

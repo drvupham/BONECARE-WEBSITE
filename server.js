@@ -2,6 +2,7 @@
  * BONECARE – Website phòng khám Cơ Xương Khớp
  * Node.js + Express + EJS. Chạy: npm start  → http://localhost:3000
  */
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const compression = require('compression');
@@ -49,6 +50,12 @@ app.locals.specArt = (s, size = 46) =>
   s.art
     ? `<img class="spec-art" src="${s.art}" alt="" width="${size * 2}" height="${size * 2}" loading="lazy" decoding="async">`
     : icon(s.icon, { size });
+// Ô "Dịch vụ thế mạnh": dùng ảnh minh hoạ nếu tệp đã có trong public/, chưa có thì dùng icon
+const hasPublic = (url) => !!url && fs.existsSync(path.join(__dirname, 'public', url));
+app.locals.serviceArt = (s) =>
+  hasPublic(s.art)
+    ? `<img class="expertise__art" src="${s.art}" alt="" width="84" height="84" loading="lazy" decoding="async">`
+    : `<span class="expertise__svc">${icon(s.icon, { size: 72 })}</span>`;
 app.locals.formatDate = formatDate;
 app.locals.SITE_URL = SITE_URL;
 app.locals.year = new Date().getFullYear();

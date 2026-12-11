@@ -46,9 +46,48 @@ const specialty = {
   sport: '<circle cx="30" cy="7" r="3.5"/><path d="M14 18l8-4 6 3-4 9 7 5-3 10"/><path d="M24 26l-6 7-8-1"/><path d="M28 17l6 6 6-2"/>',
 };
 
+
+// Icon "Dịch vụ thế mạnh" (viewBox 64, hai tông: nền đồng nhạt + nét navy + điểm nhấn đồng)
+const B1 = '#EDE3D2'; // đồng nhạt
+const B2 = '#B59D76'; // đồng
+const service = {
+  svcDiagnose:
+    `<circle cx="26" cy="27" r="20" fill="${B1}" stroke="none"/>` +
+    '<rect x="8" y="12" width="36" height="26" rx="3" fill="#fff"/>' +
+    '<path d="M20 44h12M26 38v6"/>' +
+    '<path d="M18 20c2-2 4 0 4 2l8 8c2 0 4 2 2 4M30 34c-2 2-4 0-4-2l-8-8c-2 0-4-2-2-4"/>' +
+    `<circle cx="45" cy="41" r="9" fill="#fff"/><path d="M51.5 47.5L57 53" stroke-width="3"/>` +
+    `<path d="M39.5 41h3l1.5-3 2 6 1.5-3h3" stroke="${B2}"/>`,
+  svcInject:
+    `<circle cx="28" cy="34" r="20" fill="${B1}" stroke="none"/>` +
+    '<path d="M18 6v18c0 3 3 5 8 5s8-2 8-5V6"/>' +
+    '<path d="M18 58V42c0-3 3-5 8-5s8 2 8 5v16"/>' +
+    `<ellipse cx="26" cy="33" rx="11" ry="3" fill="${B2}" stroke="none" opacity=".55"/>` +
+    '<g transform="rotate(-40 48 22)"><rect x="44" y="8" width="8" height="22" rx="1.5" fill="#fff"/>' +
+    '<path d="M44 14h4M44 19h4M44 24h4M48 30v7M46 4h4M48 4v4"/></g>',
+  svcSurgeryConsult:
+    `<circle cx="30" cy="30" r="20" fill="${B1}" stroke="none"/>` +
+    '<rect x="14" y="10" width="30" height="42" rx="3" fill="#fff"/>' +
+    '<path d="M23 10V7h12v3" /><rect x="22" y="7" width="14" height="6" rx="2" fill="#fff"/>' +
+    '<path d="M20 26h10M20 33h14M20 40h8"/>' +
+    `<circle cx="44" cy="44" r="11" fill="${B2}" stroke="none"/>` +
+    '<path d="M44 38v12M38 44h12" stroke="#fff" stroke-width="2.6"/>',
+  svcRehab:
+    `<circle cx="32" cy="34" r="20" fill="${B1}" stroke="none"/>` +
+    '<circle cx="28" cy="10" r="4.5" fill="#fff"/>' +
+    '<path d="M28 15v19M28 21l-10 6M28 21l11 4"/>' +
+    '<path d="M28 34l-1 12v11M28 34l12 4-1 11"/>' +
+    `<path d="M46 26a14 14 0 0 1 3 18" stroke="${B2}" stroke-width="2.4"/><path d="M45.5 41.5l3.5 3 2.5-4" stroke="${B2}" stroke-width="2.4"/>` +
+    '<path d="M22 57h10"/>',
+};
+
 function icon(name, opts = {}) {
   const size = opts.size || 24;
   const cls = opts.class ? ` class="${opts.class}"` : '';
+  if (service[name]) {
+    const sz = opts.size || 64;
+    return `<svg${cls} width="${sz}" height="${sz}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${service[name]}</svg>`;
+  }
   if (specialty[name]) {
     return `<svg${cls} width="${opts.size || 48}" height="${opts.size || 48}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${specialty[name]}</svg>`;
   }

@@ -42,22 +42,26 @@ const stats = [];
 // Dịch vụ thế mạnh (khối “Areas of Expertise”)
 const services = [
   {
-    icon: 'scan',
+    icon: 'svcDiagnose',
+    art: '/img/dich-vu/kham-chan-doan.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
     title: 'Khám & chẩn đoán',
     text: 'Bác sĩ chấn thương chỉnh hình thăm khám trực tiếp, kết hợp siêu âm cơ xương khớp ngay tại phòng khám.',
   },
   {
-    icon: 'syringe',
+    icon: 'svcInject',
+    art: '/img/dich-vu/dieu-tri-khong-phau-thuat.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
     title: 'Điều trị không phẫu thuật',
     text: 'Phác đồ nội khoa, tiêm nội khớp, tiêm PRP, nắn chỉnh và bó bột; ưu tiên giữ khớp tự nhiên của bạn.',
   },
   {
-    icon: 'bone',
-    title: 'Tư vấn phẫu thuật',
-    text: 'Tư vấn khi nào cần phẫu thuật (nội soi khớp, thay khớp, kết hợp xương) và theo dõi sau mổ.',
+    icon: 'svcSurgeryConsult',
+    art: '/img/dich-vu/dieu-tri-phau-thuat.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
+    title: 'Điều trị phẫu thuật',
+    text: 'Phẫu thuật khi có chỉ định: nội soi khớp, thay khớp, kết hợp xương; theo dõi và hướng dẫn phục hồi sau mổ.',
   },
   {
-    icon: 'activity',
+    icon: 'svcRehab',
+    art: '/img/dich-vu/tap-phuc-hoi.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
     title: 'Hướng dẫn tập phục hồi',
     text: 'Bác sĩ hướng dẫn bài tập tại nhà phù hợp từng người và theo dõi tiến triển qua Zalo, giúp trở lại vận động sớm.',
   },
