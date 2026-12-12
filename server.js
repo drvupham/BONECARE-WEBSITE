@@ -52,6 +52,15 @@ app.locals.specArt = (s, size = 46) =>
     : icon(s.icon, { size });
 // Ô "Dịch vụ thế mạnh": dùng ảnh minh hoạ nếu tệp đã có trong public/, chưa có thì dùng icon
 const hasPublic = (url) => !!url && fs.existsSync(path.join(__dirname, 'public', url));
+// Phiên bản tệp CSS/JS: đổi mỗi lần nội dung tệp đổi, để trình duyệt tải bản mới thay vì dùng bản lưu cũ
+const crypto = require('crypto');
+const assetHash = (rel) => crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, 'public', rel))).digest('hex').slice(0, 8);
+const assetVersions = {};
+app.locals.asset = (rel) => {
+  if (IS_PROD && assetVersions[rel]) return `/${rel}?v=${assetVersions[rel]}`;
+  try { assetVersions[rel] = assetHash(rel); } catch { return `/${rel}`; }
+  return `/${rel}?v=${assetVersions[rel]}`;
+};
 app.locals.serviceArt = (s) =>
   hasPublic(s.art)
     ? `<img class="expertise__art" src="${s.art}" alt="" width="84" height="84" loading="lazy" decoding="async">`
