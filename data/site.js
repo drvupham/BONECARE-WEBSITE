@@ -345,6 +345,129 @@ const pricing = [
 
 // Bài viết kiến thức
 const posts = [
+  // Bài của ThS.BS Phạm Thanh Vủ (từ tài liệu Claude "Thoái hoá khớp gối: đừng ngồi xổm!")
+  {
+    "slug": "thoai-hoa-khop-goi-dung-ngoi-xom",
+    "specialty": "khop-goi",
+    "title": "Thoái hoá khớp gối: đừng ngồi xổm!",
+    "category": "Khớp gối",
+    "author": "ThS.BS Phạm Thanh Vủ",
+    "date": "2026-12-12",
+    "readTime": 6,
+    "image": "/img/bai-viet/ngoi-xom-bac-si-doc-phim.webp",
+    "imageAlt": "ThS.BS Phạm Thanh Vủ đọc phim X quang khớp gối của người bệnh tại phòng khám",
+    "excerpt": "Ngồi xổm làm khớp gối gập hết cỡ và đè mạnh lên lớp sụn đã mòn; người bị thoái hoá khớp gối bỏ được tư thế này là gối bớt đau rõ.",
+    "body": [
+      {
+        "img": {
+          "src": "/img/bai-viet/ngoi-xom-bac-si-doc-phim.webp",
+          "alt": "ThS.BS Phạm Thanh Vủ đọc phim X quang khớp gối của người bệnh tại phòng khám",
+          "w": 1200,
+          "h": 630
+        }
+      },
+      {
+        "p": [
+          "Ngồi xổm giặt đồ, làm cá, nhặt rau hay nhổ cỏ là chuyện hằng ngày của nhiều người, nhất là các cô chú lớn tuổi. Nhiều người đi khám vì đau gối nhưng không biết chính tư thế quen thuộc này làm gối đau thêm mỗi ngày. Khi xem phim X quang thấy khớp gối đã thoái hoá, lời dặn đầu tiên tôi dành cho người bệnh là bỏ ngồi xổm. Bỏ ngồi xổm không làm sụn mọc lại, nhưng giúp gối bớt đau khi ngồi xuống, đứng lên và giữ phần sụn còn lại được lâu hơn."
+        ]
+      },
+      {
+        "h": "Thoái hoá khớp gối là gì",
+        "p": [
+          "Hai đầu xương ở khớp gối được bọc một lớp sụn trơn láng; giữa hai đầu xương còn có sụn chêm làm đệm, giúp gối co duỗi êm. Thoái hoá khớp gối là khi lớp sụn này mòn dần theo tuổi tác, cân nặng và thói quen sinh hoạt. Khe khớp hẹp lại, xương mọc gai, gối đau, cứng và kêu lục cục khi cử động."
+        ]
+      },
+      {
+        "img": {
+          "src": "/img/bai-viet/ngoi-xom-khop-goi-gap-sau.webp",
+          "alt": "Khớp gối khi đứng thẳng và khi gập sâu, vùng sụn chịu ép tô đỏ",
+          "w": 1200,
+          "h": 675,
+          "caption": "Hình 1. Khớp gối khi đứng thẳng (trái) và khi gập sâu (phải); vùng màu đỏ là nơi sụn bị ép mạnh nhất. Khi ngồi xổm, gối còn gập sâu hơn hình này."
+        }
+      },
+      {
+        "h": "Vì sao không nên ngồi xổm",
+        "p": [
+          "Khi ngồi xổm, gối gập gần hết cỡ; sức nặng cơ thể dồn vào phần sau của sụn chêm và vùng sụn sau xương bánh chè, đúng những chỗ thường đã mòn ở người thoái hoá. Vì vậy, nhiều người thấy đau nhói khi ngồi xuống và phải vịn mới đứng dậy được.",
+          "Điều này cũng được ghi nhận qua nghiên cứu. Ở Bắc Kinh, nơi ngồi xổm là thói quen hằng ngày, người lớn tuổi từng ngồi xổm nhiều giờ mỗi ngày lúc còn trẻ bị thoái hoá khớp gối nhiều hơn rõ rệt [1]. Ngồi xổm không phải là nguyên nhân duy nhất, nhưng là thói quen ta sửa được."
+        ]
+      },
+      {
+        "h": "Làm gì ở nhà",
+        "p": [
+          {
+            "b": "Đổi tư thế làm việc.",
+            "t": "Ngồi ghế nhựa thấp khi giặt đồ, làm cá; kê thau, kê bàn lên cao để không phải cúi sát đất; dùng bồn cầu ngồi, hoặc ghế kê nếu nhà còn bồn cầu xổm. Khi nhặt đồ dưới đất, cúi bằng lưng hông với gối hơi chùng, vịn bàn ghế khi đứng dậy."
+          },
+          {
+            "b": "Tập cho cơ đùi khoẻ.",
+            "t": "Cơ đùi khoẻ thì gối đỡ bị đè. Các hiệp hội chuyên ngành trên thế giới đều xem tập luyện là điều trị chính, cùng với hiểu đúng về bệnh và giảm cân [2]. Bài dễ nhất là ngồi ghế, duỗi thẳng một chân, giữ 5 giây rồi hạ xuống; làm 10 lần mỗi bên, ngày 2 - 3 lần. Đi bộ đường bằng, đạp xe tại chỗ cũng tốt; nên hạn chế leo dốc, leo cầu thang nhiều khi gối đang đau."
+          }
+        ]
+      },
+      {
+        "img": {
+          "src": "/img/bai-viet/ngoi-xom-bai-tap-duoi-goi.webp",
+          "alt": "Bài tập ngồi ghế duỗi thẳng gối",
+          "w": 1200,
+          "h": 675,
+          "caption": "Hình 2. Bài tập ngồi ghế duỗi thẳng gối: lưng thẳng, duỗi một chân ngang mặt sàn, giữ 5 giây rồi hạ xuống."
+        }
+      },
+      {
+        "p": [
+          {
+            "b": "Giảm cân nếu đang dư cân.",
+            "t": "Mỗi 1 kg giảm được thì gối nhẹ đi khoảng 4 kg ở mỗi bước chân [3]. Một ngày đi vài nghìn bước, phần lực bớt đi cộng lại là rất lớn."
+          },
+          {
+            "b": "Dùng thuốc đúng cách.",
+            "t": "Có thể dùng thuốc kháng viêm dạng bôi khi đau [2]. Không nên tự mua thuốc uống dùng lâu ngày, nhất là thuốc không rõ nguồn gốc, vì có thể bị trộn corticoid gây hại về lâu dài."
+          }
+        ]
+      },
+      {
+        "h": "Khi nào cần đi khám",
+        "p": [
+          "Đi khám ngay nếu gối sưng nóng đỏ kèm sốt, đau sau té ngã không đi được, hoặc gối bị kẹt cứng, khuỵu xuống đột ngột. Đặt lịch khám sớm nếu đau cả khi nằm nghỉ, đau về đêm, chân cong dần, hoặc đã bỏ ngồi xổm và tập đều 4 - 6 tuần mà vẫn không đỡ."
+        ]
+      },
+      {
+        "h": "Bác sĩ điều trị như thế nào",
+        "p": [
+          "Cách điều trị tuỳ mức độ thoái hoá trên phim X quang và mức độ đau. Phần lớn người bệnh chỉ cần tập luyện, giảm cân và dùng thuốc theo chỉ định. Khi đau kéo dài dù đã làm đủ những việc trên, bác sĩ có thể tiêm thuốc vào khớp gối. Nếu khớp đã hư nặng, đi lại rất khó dù đã điều trị lâu, phẫu thuật chỉnh trục chân hoặc thay khớp gối sẽ được bàn kĩ với người bệnh và gia đình. Chọn cách nào còn tuỳ tuổi, sức khoẻ và nhu cầu đi lại của từng người."
+        ]
+      },
+      {
+        "h": "Điều cần nhớ",
+        "p": [
+          "Ngồi ghế thấp thay cho ngồi xổm, tập cơ đùi mỗi ngày và giữ cân nặng vừa phải là ba việc người bệnh tự làm được để gối bớt đau. Khi có dấu hiệu bất thường hoặc đau mãi không đỡ, người bệnh nên đi khám để biết đúng mức độ bệnh và cách điều trị phù hợp."
+        ]
+      }
+    ],
+    "clinicBox": true,
+    "refs": [
+      {
+        "before": "Zhang Y, Hunter DJ, Nevitt MC, và cộng sự. ",
+        "title": "Association of squatting with increased prevalence of radiographic tibiofemoral knee osteoarthritis: the Beijing Osteoarthritis Study",
+        "href": "https://doi.org/10.1002/art.20127",
+        "after": ". Arthritis Rheum. 2004;50(4):1187-1192."
+      },
+      {
+        "before": "Bannuru RR, Osani MC, Vaysbrot EE, và cộng sự. ",
+        "title": "OARSI guidelines for the non-surgical management of knee, hip, and polyarticular osteoarthritis",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/31278997/",
+        "after": ". Osteoarthritis Cartilage. 2019;27(11):1578-1589."
+      },
+      {
+        "before": "Messier SP, Gutekunst DJ, Davis C, DeVita P. ",
+        "title": "Weight loss reduces knee-joint loads in overweight and obese older adults with knee osteoarthritis",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/15986358/",
+        "after": ". Arthritis Rheum. 2005;52(7):2026-2032."
+      }
+    ]
+  },
   {
     slug: 'thoai-hoa-khop-goi-dau-hieu-som',
     specialty: 'khop-goi',

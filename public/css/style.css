@@ -506,6 +506,16 @@ button { font: inherit; cursor: pointer; }
 .article-meta { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 18px; color: rgba(255, 255, 255, .8); font-size: .9rem; }
 .article-cover { margin-top: -40px; position: relative; z-index: 2; }
 .article-cover img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; box-shadow: var(--shadow-md); }
+.prose-figure { margin: 28px 0; }
+.prose-figure img { width: 100%; height: auto; display: block; box-shadow: var(--shadow-sm); }
+.prose-figure figcaption { margin-top: 10px; font-size: .92rem; font-style: italic; color: var(--muted); line-height: 1.5; }
+.post-clinic { margin-top: 36px; padding: 22px 24px; background: var(--bg-soft); border-left: 3px solid var(--bronze); }
+.post-clinic__name { font-weight: 700; color: var(--navy-800); margin: 0 0 10px; }
+.post-clinic ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: .98rem; }
+.post-clinic li { display: flex; gap: 10px; align-items: flex-start; }
+.post-clinic li svg { color: var(--bronze-dark); flex: none; margin-top: 4px; }
+.post-refs { font-size: .9rem; color: var(--muted); padding-left: 1.3em; display: grid; gap: 8px; }
+.post-refs a { color: var(--navy-700); }
 .disclaimer { font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 40px; }
 
 /* Bác sĩ chi tiết */
