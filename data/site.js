@@ -28,7 +28,7 @@ const clinic = {
     { days: 'Thứ 7', time: '07:30 – 11:30' },
     { days: 'Chủ nhật', time: 'Nghỉ' },
   ],
-  facebook: 'https://www.facebook.com/profile.php?id=100090460011746', // để trống = ẩn
+  facebook: 'https://www.facebook.com/ThsBsPhamThanhVu', // để trống = ẩn
   youtube: '', // để trống = ẩn
   tiktok: 'https://www.tiktok.com/@drvupham2', // để trống = ẩn
   license: '', // để trống = ẩn
