@@ -10,6 +10,21 @@
       <a class="value reveal" href="https://zalo.me/<%= site.clinic.zalo %>" target="_blank" rel="noopener" style="text-decoration:none"><%- icon('message', { size: 32, stroke: 1.5 }) %><h3>Zalo</h3><p>Nhắn tin tư vấn & đặt lịch</p></a>
       <% if (site.clinic.email) { %><a class="value reveal" href="mailto:<%= site.clinic.email %>" style="text-decoration:none"><%- icon('mail', { size: 32, stroke: 1.5 }) %><h3>Email</h3><p><%= site.clinic.email %></p></a><% } %>
     </div>
+    <% const follows = [['facebook','Facebook','Bài viết, video và thông báo lịch khám'],['tiktok','TikTok','Video ngắn về bệnh cơ xương khớp và bài tập'],['youtube','YouTube','Video hướng dẫn tập phục hồi']].filter(([k]) => site.clinic[k]); %>
+    <% if (follows.length) { %>
+    <div class="follow reveal">
+      <h2 class="follow__title">Theo dõi bác sĩ trên mạng xã hội</h2>
+      <div class="follow__grid">
+        <% follows.forEach(([k, label, text]) => { %>
+        <a class="follow__card follow__card--<%= k %>" href="<%= site.clinic[k] %>" target="_blank" rel="noopener">
+          <span class="follow__icon"><%- icon(k, { size: 30 }) %></span>
+          <span><strong><%= label %></strong><small><%= text %></small></span>
+          <%- icon('arrow', { size: 20 }) %>
+        </a>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
   </div>
 </section>
 

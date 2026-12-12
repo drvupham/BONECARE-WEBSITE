@@ -416,9 +416,28 @@ button { font: inherit; cursor: pointer; }
 .footer__contact { list-style: none; display: grid; gap: 14px; }
 .footer__contact li { display: flex; gap: 12px; align-items: flex-start; }
 .footer__contact svg { flex: none; color: var(--bronze-light); margin-top: 3px; }
-.footer__social { list-style: none; display: flex; gap: 10px; }
-.footer__social a { width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 50%; display: grid; place-items: center; color: #fff; transition: background-color .2s, border-color .2s; }
-.footer__social a:hover { background: var(--bronze); border-color: var(--bronze); color: var(--navy-950); }
+.footer__social { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.social-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 20px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .22); color: #fff; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background-color .2s, border-color .2s, transform .2s; }
+.social-btn__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
+.social-btn--facebook .social-btn__icon { background: #1877F2; }
+.social-btn--tiktok .social-btn__icon { background: #000; box-shadow: -2px -2px 0 #25F4EE, 2px 2px 0 #FE2C55; }
+.social-btn--youtube .social-btn__icon { background: #FF0000; }
+.social-btn:hover { background: rgba(255, 255, 255, .16); border-color: var(--bronze); transform: translateY(-2px); }
+/* Khối "Theo dõi bác sĩ" ở trang Liên hệ */
+.follow { margin-top: 56px; }
+.follow__title { font-size: 1.5rem; color: var(--navy-800); margin-bottom: 20px; }
+.follow__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.follow__card { display: flex; align-items: center; gap: 18px; padding: 22px 24px; background: #fff; box-shadow: var(--shadow-sm); border-left: 4px solid var(--brand, var(--bronze)); text-decoration: none; color: var(--navy-800); transition: transform .2s, box-shadow .2s; }
+.follow__card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md, var(--shadow-sm)); }
+.follow__card > span:nth-child(2) { flex: 1; display: grid; gap: 4px; }
+.follow__card strong { font-size: 1.15rem; }
+.follow__card small { color: var(--muted); font-size: .92rem; line-height: 1.45; }
+.follow__card > svg { color: var(--bronze-dark); flex: none; }
+.follow__icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; background: var(--brand); }
+.follow__card--facebook { --brand: #1877F2; }
+.follow__card--tiktok { --brand: #000; }
+.follow__card--tiktok .follow__icon { box-shadow: -3px -3px 0 #25F4EE, 3px 3px 0 #FE2C55; }
+.follow__card--youtube { --brand: #FF0000; }
 .footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); font-size: .8rem; }
 .footer__bottom-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 20px; }
 .footer__bottom p { margin: 0; }
