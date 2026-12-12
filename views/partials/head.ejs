@@ -34,7 +34,8 @@
     image: site.images.hero,
     medicalSpecialty: 'Orthopedic',
     address: { '@type': 'PostalAddress', streetAddress: site.clinic.address, addressCountry: 'VN' },
-    openingHours: ['Mo-Fr 16:30-20:00', 'Sa 07:30-11:30']
+    openingHours: ['Mo-Fr 16:30-20:00', 'Sa 07:30-11:30'],
+    sameAs: [site.clinic.facebook, site.clinic.tiktok, site.clinic.youtube].filter(Boolean)
   }).replace(/</g, '\\u003c') %>
   </script>
 </head>
