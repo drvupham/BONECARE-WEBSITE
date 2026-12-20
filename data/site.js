@@ -693,7 +693,7 @@ const images = {
   about: photo('1519494026892-80bbd2d6fd0d', 1400),
   room: photo('1551076805-e1869033e561', 1400),
   care: photo('1584820927498-cfe5211fd8bf', 1400),
-  consult: photo('1581056771107-24ca5f033842', 1400),
+  consult: '/img/bac-si-doc-phim-cot-song.webp', // ThS.BS Phạm Thanh Vủ đọc phim X quang tại phòng khám
   rehab: photo('1571019613454-1cb2f99b2d8b', 1400),
 };
 
