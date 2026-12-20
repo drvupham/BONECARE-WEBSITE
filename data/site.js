@@ -43,25 +43,29 @@ const stats = [];
 const services = [
   {
     icon: 'svcDiagnose',
-    art: '/img/dich-vu/kham-chan-doan.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
+    art: '/img/dich-vu/kham-chan-doan-dong.webp', // ảnh động
+    artStatic: '/img/dich-vu/kham-chan-doan.webp', // ảnh tĩnh cho người tắt hiệu ứng chuyển động
     title: 'Khám & chẩn đoán',
     text: 'Bác sĩ chấn thương chỉnh hình thăm khám trực tiếp, kết hợp siêu âm cơ xương khớp ngay tại phòng khám.',
   },
   {
     icon: 'svcInject',
-    art: '/img/dich-vu/dieu-tri-khong-phau-thuat.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
+    art: '/img/dich-vu/dieu-tri-khong-phau-thuat-dong.webp', // ảnh động
+    artStatic: '/img/dich-vu/dieu-tri-khong-phau-thuat.webp', // ảnh tĩnh cho người tắt hiệu ứng chuyển động
     title: 'Điều trị không phẫu thuật',
     text: 'Phác đồ nội khoa, tiêm nội khớp, tiêm PRP, nắn chỉnh và bó bột; ưu tiên giữ khớp tự nhiên của bạn.',
   },
   {
     icon: 'svcSurgeryConsult',
-    art: '/img/dich-vu/dieu-tri-phau-thuat.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
+    art: '/img/dich-vu/dieu-tri-phau-thuat-dong.webp', // ảnh động
+    artStatic: '/img/dich-vu/dieu-tri-phau-thuat.webp', // ảnh tĩnh cho người tắt hiệu ứng chuyển động
     title: 'Điều trị phẫu thuật',
     text: 'Phẫu thuật khi có chỉ định: nội soi khớp, thay khớp, kết hợp xương; theo dõi và hướng dẫn phục hồi sau mổ.',
   },
   {
     icon: 'svcRehab',
-    art: '/img/dich-vu/tap-phuc-hoi.webp', // nếu có ảnh ở đường dẫn này thì dùng ảnh, chưa có thì dùng icon
+    art: '/img/dich-vu/tap-phuc-hoi-dong.webp', // ảnh động
+    artStatic: '/img/dich-vu/tap-phuc-hoi.webp', // ảnh tĩnh cho người tắt hiệu ứng chuyển động
     title: 'Hướng dẫn tập phục hồi',
     text: 'Bác sĩ hướng dẫn bài tập tại nhà phù hợp từng người và theo dõi tiến triển qua Zalo, giúp trở lại vận động sớm.',
   },

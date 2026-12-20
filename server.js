@@ -63,7 +63,7 @@ app.locals.asset = (rel) => {
 };
 app.locals.serviceArt = (s) =>
   hasPublic(s.art)
-    ? `<img class="expertise__art" src="${s.art}" alt="" width="84" height="84" loading="lazy" decoding="async">`
+    ? `<picture>${hasPublic(s.artStatic) ? `<source srcset="${app.locals.asset(s.artStatic.slice(1))}" media="(prefers-reduced-motion: reduce)">` : ''}<img class="expertise__art" src="${app.locals.asset(s.art.slice(1))}" alt="" width="84" height="84" loading="lazy" decoding="async"></picture>`
     : `<span class="expertise__svc">${icon(s.icon, { size: 72 })}</span>`;
 app.locals.formatDate = formatDate;
 app.locals.SITE_URL = SITE_URL;
