@@ -67,7 +67,7 @@ const services = [
   },
 ];
 
-// 6 chuyên khoa (khối “Markets”)
+// Các chuyên khoa (khối “Markets”)
 const specialties = [
   {
     slug: 'khop-hang',

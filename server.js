@@ -90,7 +90,7 @@ app.get('/chuyen-khoa', (req, res) =>
   res.render('pages/specialties', {
     meta: {
       title: 'Các chuyên khoa | BONECARE',
-      description: 'Sáu chuyên khoa sâu tại BONECARE: khớp háng, khớp gối, cột sống, chấn thương – gãy xương, bàn tay – bàn chân, y học thể thao.',
+      description: 'Các chuyên khoa sâu tại BONECARE: khớp háng, khớp gối, cột sống, khớp vai, chấn thương – gãy xương, bàn tay – bàn chân, y học thể thao, phục hồi chức năng.',
     },
   })
 );
