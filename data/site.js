@@ -345,6 +345,128 @@ const pricing = [
 
 // Bài viết kiến thức
 const posts = [
+  // Bài của ThS.BS Phạm Thanh Vủ: "Đau lưng bên trái là bị gì?" (Gemini soát dấu hiệu văn AI 3 vòng)
+  {
+    "slug": "dau-lung-ben-trai-la-bi-gi",
+    "specialty": "cot-song",
+    "title": "Đau lưng bên trái là bị gì?",
+    "category": "Cột sống",
+    "author": "ThS.BS Phạm Thanh Vủ",
+    "date": "2026-12-20",
+    "readTime": 6,
+    "image": "/img/bai-viet/dau-lung-trai-bac-si-doc-phim.webp",
+    "imageAlt": "ThS.BS Phạm Thanh Vủ đọc phim X quang cột sống thắt lưng của người bệnh tại phòng khám",
+    "excerpt": "Đau lưng lệch về bên trái sau làm nặng phần lớn là do căng cơ cạnh cột sống. Nếu đau kèm sốt, tiểu buốt hay tê yếu chân thì nên đi khám sớm.",
+    "body": [
+      {
+        "img": {
+          "src": "/img/bai-viet/dau-lung-trai-bac-si-doc-phim.webp",
+          "alt": "ThS.BS Phạm Thanh Vủ đọc phim X quang cột sống thắt lưng của người bệnh tại phòng khám",
+          "w": 1200,
+          "h": 630
+        }
+      },
+      {
+        "p": [
+          "Tuần trước tôi khám cho một bệnh nhân còn trẻ, đau thắt lưng lệch hẳn sang trái sau mấy ngày làm việc nặng. Em tự ra tiệm mua thuốc giảm đau uống gần một tuần mà không bớt. Cúi xuống xỏ dép hay trở mình lúc ngủ cũng nhói. Phim X quang cột sống thắt lưng có hình ảnh thoái hoá. Em hỏi tôi hai điều: đau một bên trái như vậy là bị gì, mới chừng này tuổi sao đã thoái hoá."
+        ]
+      },
+      {
+        "h": "Đau lưng bên trái thường do đâu",
+        "p": [
+          "Phần lớn các trường hợp đau thắt lưng không tìm ra một tổn thương cụ thể để gọi tên. Y văn gọi đây là đau thắt lưng không đặc hiệu, gặp ở khoảng 9 trên 10 người đau lưng [1]. Ở người trẻ, đau xuất hiện sau khi bê vác hay vặn người đột ngột thường là do căng giãn cơ và dây chằng cạnh cột sống. Lúc bê vật nặng mà lưng còng xuống, người lại xoay về một phía, lực dồn vào khối cơ bên đó nhiều hơn, nên đau hay lệch hẳn một bên."
+        ]
+      },
+      {
+        "img": {
+          "src": "/img/bai-viet/dau-lung-trai-viec-nang.webp",
+          "alt": "Ba việc nặng hay gây đau lưng bên trái: cúi lưng bê bao gạo, bưng thùng vặn người, nâng bình nước lên kệ cao",
+          "w": 1200,
+          "h": 675,
+          "caption": "Hình 1. Ba việc nặng hay gây đau lưng: cúi lưng bê bao gạo (trái), bưng thùng mà vặn người (giữa), nâng bình nước lên kệ cao (phải). Vùng màu đỏ là khối cơ thắt lưng bên trái bị căng."
+        }
+      },
+      {
+        "p": [
+          "Ngoài căng cơ, đau lưng bên trái còn hay gặp do thoát vị đĩa đệm chèn vào rễ thần kinh bên trái. Khi đó cơn đau thường lan xuống mông, mặt sau đùi, có người tê tới tận bàn chân. Khớp nhỏ phía sau cột sống (khớp liên mấu) bị thoái hoá cũng gây đau một bên, đau tăng khi ngửa lưng hay đứng lâu. Đau vùng hông lưng trái còn có thể không liên quan gì tới cột sống: sỏi thận hoặc viêm đài bể thận bên trái cũng đau đúng chỗ này. Kiểu đau này không đổi khi thay tư thế, có thể kèm sốt, tiểu buốt hay tiểu ra máu."
+        ]
+      },
+      {
+        "h": "Người trẻ đã thoái hoá cột sống",
+        "p": [
+          "Nhiều bạn trẻ cầm kết quả X quang thấy chữ \"thoái hoá\" là lo, nhưng hình ảnh này ở tuổi hai mươi, ba mươi gặp khá nhiều. Brinjikji và cộng sự (2015) tổng hợp phim chụp của hơn 3.000 người hoàn toàn không đau lưng, thấy khoảng 37% người 20 tuổi đã có hình ảnh thoái hoá đĩa đệm. Đến tuổi 30, con số này là 52% [2]. Tức là hình ảnh thoái hoá có thể đã nằm sẵn ở đó từ lâu, chưa hẳn là thủ phạm của cơn đau lần này.",
+          "Quay lại bệnh nhân tôi khám tuần trước: đau lệch một bên ngay sau mấy ngày làm nặng là kiểu rất hay gặp của căng cơ cạnh cột sống. Nền thoái hoá làm cột sống chịu lực kém hơn nên đau kéo dài và dễ tái lại. Thuốc tự mua thường không đủ liều hoặc không đúng loại, đã vậy em còn ráng đi làm nặng tiếp, nên uống cả tuần không bớt."
+        ]
+      },
+      {
+        "h": "Làm gì ở nhà",
+        "p": [
+          {
+            "b": "Tạm ngưng việc nặng, nhưng đừng nằm im một chỗ.",
+            "t": "Nằm nghỉ hoàn toàn nhiều ngày làm cơ lưng yếu đi và lâu khỏi hơn. Trong 1 - 2 tuần đầu, bạn vẫn đi lại và làm việc nhẹ trong mức chịu được, chỉ tránh bê vác và cúi gập người."
+          },
+          "Bạn có thể đắp túi ấm lên vùng lưng đau khoảng 15 - 20 phút, ngày vài lần. Cách này đơn giản mà dễ làm, Hội Bác sĩ Hoa Kỳ cũng khuyến cáo chườm nóng cho đau thắt lưng cấp [3].",
+          "Lúc cần bê đồ dưới đất, hạ người xuống bằng gối và hông, lưng giữ thẳng, ôm vật sát bụng rồi đứng lên bằng sức chân. Muốn quay sang hướng khác thì bước chân xoay theo, đừng vặn ngang lưng. Vật quá nặng thì chia nhỏ ra hoặc nhờ người khiêng phụ."
+        ]
+      },
+      {
+        "img": {
+          "src": "/img/bai-viet/dau-lung-trai-nang-vat-dung.webp",
+          "alt": "Tư thế nâng thùng hàng đúng: ngồi xuống bằng gối và hông, lưng thẳng, ôm thùng sát người",
+          "w": 1200,
+          "h": 675,
+          "caption": "Hình 2. Nâng vật đúng tư thế: hạ người bằng gối và hông, lưng thẳng, ôm vật sát người (trái) rồi đứng lên bằng sức chân (phải)."
+        }
+      },
+      {
+        "p": [
+          {
+            "b": "Về thuốc,",
+            "t": "trong đợt cấp bác sĩ có thể kê thuốc kháng viêm hoặc thuốc giãn cơ [3]. Đừng tự mua thuốc không rõ nhãn mác hay thuốc gia truyền uống kéo dài, vì những thuốc này hay bị trộn corticoid: giảm đau nhanh nhưng hại dạ dày, hại xương và tuyến thượng thận về sau."
+          }
+        ]
+      },
+      {
+        "h": "Khi nào cần đi khám",
+        "p": [
+          "Hãy đi khám ngay nếu đau lưng sau té ngã, hoặc đau kèm sốt, tiểu buốt, tiểu ra máu. Đau lan xuống chân kèm tê yếu chân, tê vùng mông, bí tiểu hay tiểu không tự chủ là dấu hiệu thần kinh bị chèn ép nặng, cần đi cấp cứu ngay. Còn nếu đau cả khi nằm nghỉ, đau về đêm, sụt cân không rõ lí do, hay đã nghỉ việc nặng và tự chăm sóc 2 - 4 tuần mà không đỡ thì nên đặt lịch khám."
+        ]
+      },
+      {
+        "h": "Bác sĩ điều trị như thế nào",
+        "p": [
+          "Khi khám, bác sĩ ấn tìm điểm đau, cho bạn cúi ngửa, nghiêng xoay lưng, rồi kiểm tra sức cơ và cảm giác hai chân để biết đau từ cơ, từ đĩa đệm hay từ thận. Phim X quang giúp xem trục cột sống và mức độ thoái hoá; nếu nghi thoát vị đĩa đệm chèn rễ thần kinh, bác sĩ sẽ cho chụp cộng hưởng từ (MRI). Đau do căng cơ thường cải thiện sau vài tuần dùng thuốc theo đơn kết hợp vật lí trị liệu. Hết đau rồi vẫn nên tập đều cơ lưng và cơ bụng, vì cơ khoẻ thì cột sống đỡ phải gánh, ít bị đau lại."
+        ]
+      },
+      {
+        "h": "Điều cần nhớ",
+        "p": [
+          "Đau lưng lệch một bên sau khi khuân vác phần lớn là căng cơ, ít khi nguy hiểm nếu chịu khó nghỉ việc nặng và chăm sóc đúng cách. Thấy tờ kết quả X quang ghi \"thoái hoá\" ở tuổi hai mươi, ba mươi cũng đừng quá lo. Còn nếu đau kèm sốt, tiểu bất thường, tê yếu chân, hoặc tự chăm sóc vài tuần vẫn không đỡ, bạn nên đi khám sớm để bác sĩ tìm đúng nguyên nhân."
+        ]
+      }
+    ],
+    "clinicBox": true,
+    "refs": [
+      {
+        "before": "Maher C, Underwood M, Buchbinder R. ",
+        "title": "Non-specific low back pain",
+        "href": "https://doi.org/10.1016/S0140-6736(16)30970-9",
+        "after": ". Lancet. 2017;389(10070):736-747."
+      },
+      {
+        "before": "Brinjikji W, Luetmer PH, Comstock B, và cộng sự. ",
+        "title": "Systematic literature review of imaging features of spinal degeneration in asymptomatic populations",
+        "href": "https://doi.org/10.3174/ajnr.A4173",
+        "after": ". AJNR Am J Neuroradiol. 2015;36(4):811-816."
+      },
+      {
+        "before": "Qaseem A, Wilt TJ, McLean RM, Forciea MA. ",
+        "title": "Noninvasive treatments for acute, subacute, and chronic low back pain: a clinical practice guideline from the American College of Physicians",
+        "href": "https://doi.org/10.7326/M16-2367",
+        "after": ". Ann Intern Med. 2017;166(7):514-530."
+      }
+    ]
+  },
   // Bài của ThS.BS Phạm Thanh Vủ (từ tài liệu Claude "Thoái hoá khớp gối: đừng ngồi xổm!")
   {
     "slug": "thoai-hoa-khop-goi-dung-ngoi-xom",
