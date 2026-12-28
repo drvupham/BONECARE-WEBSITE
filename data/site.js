@@ -349,6 +349,137 @@ const pricing = [
 
 // Bài viết kiến thức
 const posts = [
+  // Bài của ThS.BS Phạm Thanh Vủ: "Sau tiêm viêm gân khớp vai có đau không?" (Gemini soát dấu hiệu văn AI 3 vòng)
+  {
+    "slug": "sau-tiem-viem-gan-khop-vai-co-dau-khong",
+    "specialty": "khop-vai",
+    "title": "Sau tiêm viêm gân khớp vai có đau không?",
+    "category": "Khớp vai",
+    "author": "ThS.BS Phạm Thanh Vủ",
+    "date": "2026-12-28",
+    "readTime": 6,
+    "image": "/img/bai-viet/sau-tiem-vai-bac-si-sieu-am.webp",
+    "imageAlt": "ThS.BS Phạm Thanh Vủ siêu âm khớp vai cho người bệnh tại phòng khám",
+    "excerpt": "Khoảng một phần ba số người đau tăng lên sau tiêm vai, thường chừng 4 ngày là qua. Cách chườm lạnh, vận động nhẹ và những dấu hiệu cần quay lại khám ngay.",
+    "body": [
+      {
+        "img": {
+          "src": "/img/bai-viet/sau-tiem-vai-bac-si-sieu-am.webp",
+          "alt": "ThS.BS Phạm Thanh Vủ siêu âm khớp vai cho người bệnh tại phòng khám",
+          "w": 1200,
+          "h": 630
+        }
+      },
+      {
+        "p": [
+          "Người bệnh đau vai được chỉ định tiêm thường hỏi tôi một câu trước khi đồng ý: tiêm xong có đau không. Câu trả lời là có thể có, khoảng một phần ba số người sẽ đau tăng lên trong vài ngày đầu, sau đó tự giảm. Biết trước điều này thì tối hôm đó vai có nhức hơn, bạn cũng đỡ lo và biết cách xử lí."
+        ]
+      },
+      {
+        "h": "Viêm gân khớp vai và mũi tiêm",
+        "p": [
+          "Gân hay bị viêm nhất ở vai là gân cơ trên gai. Gân này chui qua một khe hẹp dưới mỏm cùng vai rồi bám vào đầu trên xương cánh tay, phía trên nó có một túi hoạt dịch mỏng giúp gân trượt êm. Khi gân và túi hoạt dịch viêm dày lên, khe này càng chật hơn; vậy nên người bệnh đau khi giơ tay cao, chải tóc, với đồ trên kệ; ban đêm nằm nghiêng bên vai đó càng đau."
+        ]
+      },
+      {
+        "img": {
+          "src": "/img/bai-viet/sau-tiem-vai-gan-tren-gai.webp",
+          "alt": "Khớp vai phải nhìn từ trước: gân cơ trên gai viêm đỏ ở chỗ bám, túi hoạt dịch sưng nằm dưới mỏm cùng vai",
+          "w": 1200,
+          "h": 675,
+          "caption": "Hình 1. Khớp vai phải nhìn từ trước. Phần màu xanh là túi hoạt dịch bị sưng dưới mỏm cùng vai; vùng đỏ là gân cơ trên gai viêm ở chỗ bám vào xương cánh tay."
+        }
+      },
+      {
+        "p": [
+          "Thuốc tiêm thường là corticoid pha với thuốc tê, bơm vào túi hoạt dịch phía trên gân, tránh tiêm thẳng vào trong gân. Tôi tiêm dưới hướng dẫn siêu âm để thấy được đầu kim và chỗ thuốc lan ra."
+        ]
+      },
+      {
+        "h": "Vì sao tiêm xong lại đau hơn",
+        "p": [
+          "Trong vài giờ đầu vai thường nhẹ hẳn nhờ thuốc tê. Khi thuốc tê hết tác dụng, cơn đau cũ trở lại, trong khi corticoid cần thêm vài ngày mới có tác dụng rõ. Một số người còn bị phản ứng viêm thoáng qua tại chỗ tiêm, có lẽ do các tinh thể corticoid kích thích mô quanh gân; lúc này vai nhức hơn cả trước khi tiêm.",
+          "Fawi và cộng sự (2017) theo dõi 116 người được tiêm corticoid vào vai, ghi nhận 41 người (35,3%) có đợt đau tăng sau tiêm, kéo dài trung bình 3,9 ngày [1]. Người có đau tăng hay không thì kết quả điều trị về sau cũng như nhau. Vậy nên vai nhức vài ngày sau tiêm là chuyện khá thường gặp, bạn đừng vội lo mũi tiêm không ăn thuốc."
+        ]
+      },
+      {
+        "h": "Làm gì khi vai đau sau tiêm",
+        "p": [
+          {
+            "b": "Chườm lạnh.",
+            "t": "Bọc túi đá trong khăn, đắp lên vai khoảng 15 phút, ngày 3 - 4 lần trong 1 - 2 ngày đầu. Đừng chườm nóng, xoa dầu nóng hay xoa bóp mạnh lên chỗ vừa tiêm."
+          },
+          {
+            "b": "Cho vai nghỉ việc nặng, nhưng vẫn cử động.",
+            "t": "Trong vài ngày đầu, bạn tránh xách nặng, tránh với tay quá đầu và tạm ngưng chơi cầu lông, tập tạ. Các việc nhẹ như ăn uống, thay đồ, đánh máy thì làm bình thường. Có thể cúi người, thả lỏng cánh tay rồi đung đưa nhẹ như quả lắc vài phút mỗi lần, vì để vai bất động lâu ngày dễ bị cứng khớp."
+          }
+        ]
+      },
+      {
+        "img": {
+          "src": "/img/bai-viet/sau-tiem-vai-cham-soc.webp",
+          "alt": "Chăm sóc sau tiêm vai phải: chườm lạnh lên vai và cúi người đung đưa nhẹ cánh tay",
+          "w": 1200,
+          "h": 675,
+          "caption": "Hình 2. Chăm sóc sau tiêm vai phải: chườm lạnh qua khăn (trái), cúi người thả lỏng và đung đưa nhẹ cánh tay như quả lắc (phải)."
+        }
+      },
+      {
+        "p": [
+          {
+            "b": "Nếu cần uống thuốc giảm đau,",
+            "t": "paracetamol đúng liều thường là đủ. Nếu bạn có bệnh gan, bệnh dạ dày hay đang uống thuốc chống đông thì hỏi bác sĩ trước khi uống thêm bất kì thuốc nào."
+          }
+        ]
+      },
+      {
+        "h": "Tác dụng giảm đau được bao lâu",
+        "p": [
+          "Theo tổng hợp 13 thử nghiệm trên 1.013 người bệnh đau gân chóp xoay của Cook và cộng sự (2018), corticoid giảm đau tốt hơn tiêm thuốc tê đơn thuần trong khoảng 8 tuần đầu; sau 8 tuần thì không còn thấy khác biệt [2]. Một phân tích gộp khác năm 2017 cho kết quả dè dặt hơn: mức giảm đau nhỏ, chỉ rõ ở khoảng tuần thứ 4 đến tuần thứ 8, tiêm nhiều lần cũng không hơn tiêm một lần [3]. Vậy nên tôi xem mũi tiêm là cách giảm đau để người bệnh tập được vai. Nên tranh thủ khoảng 8 tuần đó để tập mạnh nhóm cơ quanh vai theo hướng dẫn; hết đau rồi lại đi làm nặng như cũ thì vai rất dễ đau lại."
+        ]
+      },
+      {
+        "h": "Khi nào cần quay lại khám ngay",
+        "p": [
+          "Đau do phản ứng sau tiêm giảm dần từng ngày. Nếu quá 4 - 5 ngày mà vai vẫn đau tăng, hoặc vai sưng nóng đỏ, chảy dịch ở chỗ tiêm, sốt, ớn lạnh thì phải nghĩ tới nhiễm trùng, dù hiếm gặp, và cần đi khám ngay trong ngày. Tự nhiên không nhấc nổi cánh tay lên cũng cần khám lại sớm để kiểm tra xem gân có bị rách không.",
+          "Người bị đái tháo đường cần chú ý thêm đường huyết. Choudhry và cộng sự (2016) tổng hợp 7 nghiên cứu; cả 7 đều ghi nhận đường huyết tăng sau tiêm corticoid vào khớp, thường trong 1 - 3 ngày đầu, nên khuyên người bệnh theo dõi đường huyết tới một tuần [4]. Bạn nên báo cho bác sĩ biết mình có đái tháo đường trước khi tiêm."
+        ]
+      },
+      {
+        "h": "Điều cần nhớ",
+        "p": [
+          "Vai nhức thêm mấy hôm sau tiêm rồi dịu dần thì bạn cứ ở nhà chườm lạnh, đừng ráng làm nặng. Còn đau mỗi ngày một tăng, sốt hay vai sưng đỏ thì đừng chờ, bạn hãy quay lại nơi đã tiêm hoặc đến cơ sở y tế gần nhất. Hết đau rồi vẫn nên tập vai cho đều, vì mũi tiêm chỉ giúp được một thời gian."
+        ]
+      }
+    ],
+    "clinicBox": true,
+    "refs": [
+      {
+        "before": "Fawi HMT, Hossain M, Matthews TJW. ",
+        "title": "The incidence of flare reaction and short-term outcome following steroid injection in the shoulder",
+        "href": "https://doi.org/10.1177/1758573217693808",
+        "after": ". Shoulder Elbow. 2017;9(3):188-194."
+      },
+      {
+        "before": "Cook T, Minns Lowe C, Maybury M, Lewis JS. ",
+        "title": "Are corticosteroid injections more beneficial than anaesthetic injections alone in the management of rotator cuff-related shoulder pain? A systematic review",
+        "href": "https://doi.org/10.1136/bjsports-2016-097444",
+        "after": ". Br J Sports Med. 2018;52(8):497-504."
+      },
+      {
+        "before": "Mohamadi A, Chan JJ, Claessen FM, Ring D, Chen NC. ",
+        "title": "Corticosteroid injections give small and transient pain relief in rotator cuff tendinosis: a meta-analysis",
+        "href": "https://doi.org/10.1007/s11999-016-5002-1",
+        "after": ". Clin Orthop Relat Res. 2017;475(1):232-243."
+      },
+      {
+        "before": "Choudhry MN, Malik RA, Charalambous CP. ",
+        "title": "Blood glucose levels following intra-articular steroid injections in patients with diabetes: a systematic review",
+        "href": "https://doi.org/10.2106/JBJS.RVW.O.00029",
+        "after": ". JBJS Rev. 2016;4(3):e5."
+      }
+    ]
+  },
   // Bài của ThS.BS Phạm Thanh Vủ: "Đau lưng bên trái là bị gì?" (Gemini soát dấu hiệu văn AI 3 vòng)
   {
     "slug": "dau-lung-ben-trai-la-bi-gi",
